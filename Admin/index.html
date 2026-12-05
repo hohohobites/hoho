@@ -136,6 +136,12 @@
     </nav>
   </div>
 
-  <script src="admin.js"></script>
+    <script>
+    // Prevent page reload even if external script is still cached
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+    });
+  </script>
+  <script src="admin.js?v=3"></script>
 </body>
 </html>
