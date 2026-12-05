@@ -101,6 +101,14 @@
       box-shadow: 0 4px 12px rgba(255, 111, 165, 0.35);
     }
 
+    .user-actions-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
     .account-chip {
       display: inline-flex;
       align-items: center;
@@ -115,6 +123,24 @@
       cursor: pointer;
       box-shadow: 0 4px 12px var(--cloud-shadow);
     }
+
+    .header-logout-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffe4ee;
+      border: 2px solid #ffb8d2;
+      color: var(--berry-pink-dark);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      box-shadow: 0 4px 10px var(--cloud-shadow);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .header-logout-btn:hover { background: #ffd2e4; transform: translateY(-1px); }
 
     .brand-logo-badge {
       display: inline-flex;
@@ -174,7 +200,9 @@
       box-shadow: 0 10px 22px var(--cloud-shadow);
       border: 2.5px solid rgba(255, 255, 255, 0.9);
       overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
     }
+    .mochi-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(164, 128, 184, 0.24); }
 
     .mochi-card.theme-chocolate { background: linear-gradient(180deg, #fff5f1 0%, #f8e5de 100%); border-color: #d7b2a6; }
     .mochi-card.theme-milk { background: linear-gradient(180deg, #ffffff 0%, #fff8eb 100%); border-color: #f3e3c3; }
@@ -185,10 +213,34 @@
     @media (max-width: 380px) { .mochi-card.theme-rainbow { grid-column: span 1; } }
 
     .best-value-ribbon {
-      position: absolute; top: 12px; right: -30px;
+      position: absolute; top: 12px; right: -30px; z-index: 3;
       background: linear-gradient(135deg, #ff5e9c, #ffb703); color: #fff;
       font-family: var(--font-display); font-size: 0.72rem; font-weight: 700;
       padding: 4px 34px; transform: rotate(35deg);
+    }
+
+    .product-art-box {
+      width: 100%;
+      height: 112px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-art-box svg {
+      width: 96px;
+      height: 96px;
+      filter: drop-shadow(0 6px 10px rgba(74, 37, 24, 0.14));
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .mochi-card:hover .product-art-box svg,
+    .drink-glass-card:hover .product-art-box svg {
+      transform: scale(1.08) rotate(-3deg);
     }
 
     .mochi-name { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; color: var(--choco-dark); }
@@ -202,17 +254,26 @@
       background: linear-gradient(135deg, var(--berry-pink), var(--berry-pink-dark));
       color: #ffffff; border: none; border-radius: var(--radius-pill);
       padding: 8px 14px; cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-add:active { transform: scale(0.92); }
+    .btn-add.added-pop {
+      background: linear-gradient(135deg, #2f9e66, #38b276);
+      transform: scale(1.08);
+      box-shadow: 0 4px 14px rgba(47, 158, 102, 0.4);
     }
 
     .drinks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     @media (max-width: 540px) { .drinks-grid { grid-template-columns: 1fr; } }
 
     .drink-glass-card {
-      position: relative; background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(12px);
-      border-radius: 26px; border: 2px solid rgba(255, 255, 255, 0.85);
-      padding: 16px 14px 14px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(12px);
+      border-radius: 26px; border: 2px solid rgba(255, 255, 255, 0.9);
+      padding: 14px 14px 14px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
       box-shadow: 0 10px 24px rgba(133, 88, 201, 0.14);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+    .drink-glass-card:hover { transform: translateY(-3px); }
 
     .store-footer {
       text-align: center;
@@ -233,6 +294,35 @@
       display: flex; align-items: center; gap: 10px;
       font-family: var(--font-display); font-size: 1rem; font-weight: 700;
       box-shadow: 0 10px 26px rgba(230, 76, 134, 0.42); cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes cartJellyBounce {
+      0% { transform: scale(1); }
+      28% { transform: scale(1.22, 0.86) rotate(-4deg); }
+      55% { transform: scale(0.92, 1.14) rotate(3deg); }
+      78% { transform: scale(1.06, 0.96); }
+      100% { transform: scale(1); }
+    }
+    .cart-bounce {
+      animation: cartJellyBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .fly-mochi-particle {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid #ff6fa5;
+      box-shadow: 0 8px 20px rgba(230, 76, 134, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.62s ease;
     }
 
     .cart-badge { background: var(--choco-dark); color: #fff; font-size: 0.82rem; min-width: 24px; height: 24px; padding: 0 6px; border-radius: var(--radius-pill); display: inline-flex; align-items: center; justify-content: center; }
@@ -371,9 +461,14 @@
           <button class="nav-pill-btn" id="tabTrackBtn" type="button">📍 Track Order</button>
         </div>
 
-        <button type="button" class="account-chip" id="accountHeaderBtn">
-          👤 <span id="accountHeaderLabel">Log In</span>
-        </button>
+        <div class="user-actions-group">
+          <button type="button" class="account-chip" id="accountHeaderBtn">
+            👤 <span id="accountHeaderLabel">Log In</span>
+          </button>
+          <button type="button" class="header-logout-btn hidden" id="headerLogoutBtn" title="Log Out">
+            🚪 Log Out
+          </button>
+        </div>
       </div>
 
       <div class="brand-logo-badge">
@@ -391,7 +486,7 @@
     <main id="menuView">
       <section aria-labelledby="foodsHeading">
         <div class="section-header">
-          <h2 class="section-title" id="foodsHeading">🍡 Puffy Mocho Bites</h2>
+          <h2 class="section-title" id="foodsHeading">🍡 Puffy Mochi Bites</h2>
           <span class="section-tag">Freshly Made</span>
         </div>
         <div class="products-grid" id="foodsGrid"></div>
@@ -491,7 +586,7 @@
             </div>
           </div>
 
-          <!-- MANUAL GCASH BOX (when PAYMENT_MODE = "manual") -->
+          <!-- MANUAL GCASH BOX -->
           <div class="gcash-box hidden" id="gcashManualBox">
             <div style="font-family:var(--font-display); font-size:1rem; color:#1a365d;">
               💙 Send Manual GCash Payment to MOCHI BITES
@@ -528,7 +623,7 @@
             </label>
           </div>
 
-          <!-- PAYMONGO GATEWAY BOX (when PAYMENT_MODE = "gateway") -->
+          <!-- PAYMONGO GATEWAY BOX -->
           <div class="gcash-box hidden" id="gcashGatewayBox">
             <div style="font-family:var(--font-display); font-size:1rem; color:#1a365d;">
               ⚡ Automatic GCash Checkout (PayMongo)
@@ -547,11 +642,10 @@
       </section>
     </main>
 
-    <!-- MY ORDERS VIEW (LOGGED IN CUSTOMERS) -->
+    <!-- MY ORDERS VIEW -->
     <section id="myOrdersView" class="panel-card hidden" aria-labelledby="myOrdersHeading">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h2 class="section-title" id="myOrdersHeading">📦 My Orders</h2>
-        <button type="button" class="btn-mini-copy" id="logoutBtn" style="background:#ffe4ee; color:#4a2518;">Log Out</button>
       </div>
       <p id="myOrdersUserBanner" style="font-size:0.86rem; color:var(--text-muted); font-weight:700; margin-bottom:14px;"></p>
       <div id="myOrdersList"></div>
@@ -647,7 +741,6 @@
       <button type="button" class="choice-pill" id="authMethodPhoneTab">📱 Mobile OTP</button>
     </div>
 
-    <!-- EMAIL LOGIN / SIGNUP -->
     <form id="emailAuthForm">
       <div class="form-group">
         <label class="form-label" for="authEmailInput">Email Address</label>
@@ -663,7 +756,6 @@
       </div>
     </form>
 
-    <!-- MOBILE OTP LOGIN -->
     <form id="phoneAuthForm" class="hidden">
       <div class="form-group">
         <label class="form-label" for="authPhoneInput">PH Mobile Number</label>
@@ -703,16 +795,165 @@
   </div>
 
   <script>
+    function getMochiIllustration(outerColor, innerColor, drizzleColor, cheeks = true) {
+      return `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="60" cy="96" rx="38" ry="8" fill="rgba(74,37,24,0.12)"/>
+          <path d="M22,74 C22,42 38,28 60,28 C82,28 98,42 98,74 C98,88 84,94 60,94 C36,94 22,88 22,74 Z" fill="${outerColor}" stroke="#4a2518" stroke-width="3"/>
+          <path d="M32,52 C42,38 78,38 88,52 C82,60 72,54 64,61 C56,67 48,55 39,60 C35,62 32,56 32,52 Z" fill="${drizzleColor}" opacity="0.92"/>
+          <circle cx="60" cy="70" r="14" fill="${innerColor}" opacity="0.45"/>
+          ${cheeks ? `
+            <circle cx="46" cy="64" r="3.2" fill="#4a2518"/>
+            <circle cx="74" cy="64" r="3.2" fill="#4a2518"/>
+            <circle cx="47" cy="63" r="1.1" fill="#ffffff"/>
+            <circle cx="75" cy="63" r="1.1" fill="#ffffff"/>
+            <ellipse cx="40" cy="70" rx="4.5" ry="2.6" fill="#ff8fab" opacity="0.75"/>
+            <ellipse cx="80" cy="70" rx="4.5" ry="2.6" fill="#ff8fab" opacity="0.75"/>
+            <path d="M55,69 Q60,74 65,69" fill="none" stroke="#4a2518" stroke-width="2.5" stroke-linecap="round"/>
+          ` : ''}
+          <circle cx="26" cy="30" r="3" fill="#ffd166"/>
+          <circle cx="95" cy="34" r="2.5" fill="#ff6fa5"/>
+        </svg>`;
+    }
+
+    function getPackIllustration() {
+      return `
+        <svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="34" width="132" height="58" rx="18" fill="#fff0f6" stroke="#4a2518" stroke-width="3"/>
+          <circle cx="38" cy="54" r="15" fill="#6d3826" stroke="#4a2518" stroke-width="2.5"/>
+          <circle cx="66" cy="50" r="15" fill="#fffdf5" stroke="#4a2518" stroke-width="2.5"/>
+          <circle cx="94" cy="50" r="15" fill="#f6bd60" stroke="#4a2518" stroke-width="2.5"/>
+          <circle cx="122" cy="54" r="15" fill="#9b5de5" stroke="#4a2518" stroke-width="2.5"/>
+          <circle cx="80" cy="74" r="16" fill="#52b788" stroke="#4a2518" stroke-width="2.5"/>
+          <circle cx="75" cy="72" r="2" fill="#4a2518"/>
+          <circle cx="85" cy="72" r="2" fill="#4a2518"/>
+          <path d="M77,76 Q80,79 83,76" fill="none" stroke="#4a2518" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    function getDrinkIllustration(liquidColor, topFoamColor, fruitAccent) {
+      return `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="60" cy="102" rx="28" ry="6" fill="rgba(74,37,24,0.12)"/>
+          <line x1="68" y1="14" x2="58" y2="54" stroke="#ff5e9c" stroke-width="5" stroke-linecap="round"/>
+          <path d="M36,38 L84,38 L78,96 C77,100 73,102 68,102 L52,102 C47,102 43,100 42,96 Z" fill="${liquidColor}" stroke="#4a2518" stroke-width="3"/>
+          <path d="M37,44 Q60,50 83,44" fill="none" stroke="${topFoamColor}" stroke-width="4" stroke-linecap="round"/>
+          <rect x="47" y="54" width="11" height="11" rx="3" fill="rgba(255,255,255,0.65)" transform="rotate(14 47 54)"/>
+          <rect x="62" y="66" width="11" height="11" rx="3" fill="rgba(255,255,255,0.65)" transform="rotate(-12 62 66)"/>
+          ${fruitAccent}
+        </svg>`;
+    }
+
     const PRODUCTS = [
-      { id: 'mochoco', name: 'Mochoco', subtitle: 'Mocho Chocolate', category: 'food', price: 49, theme: 'chocolate', description: 'Cloud-soft cocoa treat stuffed with rich, velvety melted chocolate ganache.', available: true },
-      { id: 'milky-mocho', name: 'Milky Mocho', subtitle: 'Mocho Milk', category: 'food', price: 49, theme: 'milk', description: 'Pillowy snow-white treat filled with sweet, creamy Hokkaido-style milk cream.', available: true },
-      { id: 'mochomel', name: 'MochoMel', subtitle: 'Mocho Caramel', category: 'food', price: 49, theme: 'caramel', description: 'Chewy golden treat swirled with buttery salted caramel drizzle.', available: true },
-      { id: 'mochoube', name: 'MochoUbe', subtitle: 'Mocho Ube', category: 'food', price: 49, theme: 'ube', description: 'Authentic purple yam halaya tucked inside soft, fragrant ube pastry.', available: true },
-      { id: 'mochodan', name: 'MochoDan', subtitle: 'Mocho Pandan', category: 'food', price: 49, theme: 'pandan', description: 'Sweet buko-pandan cream wrapped in fresh aromatic pandan pastry.', available: true },
-      { id: 'mocho-pack', name: 'Mocho Pack', subtitle: 'All 5 Flavors in 1', category: 'food', price: 179, theme: 'rainbow', badge: 'Best Value', description: 'Includes 1 Mochoco, 1 Milky Mocho, 1 MochoMel, 1 MochoUbe & 1 MochoDan!', available: true },
-      { id: 'pineapple-juice', name: 'Pineapple Juice', subtitle: 'Chilled Tropical Cooler', category: 'drink', price: 25, theme: 'pineapple', description: 'Sweet, sunny tropical pineapple juice served ice-cold.', available: true },
-      { id: 'lemonade-juice', name: 'Lemonade Juice', subtitle: 'Fresh Citrus Splash', category: 'drink', price: 25, theme: 'lemonade', description: 'Crisp, zesty house lemonade that pairs wonderfully with sweet treats.', available: true },
-      { id: 'nestea-juice', name: 'Nestea Juice', subtitle: 'Classic Iced Tea', category: 'drink', price: 25, theme: 'nestea', description: 'Refreshing lemon iced tea — an all-time favorite merienda drink.', available: true },
+      {
+        id: 'mochico',
+        name: 'Mochico',
+        subtitle: 'Mochi Chocolate',
+        category: 'food',
+        price: 49,
+        theme: 'chocolate',
+        emoji: '🍫',
+        art: getMochiIllustration('#7f4f3c', '#3d1e12', '#4a2518'),
+        description: 'Cloud-soft cocoa mochi stuffed with rich, velvety melted chocolate ganache.',
+        available: true
+      },
+      {
+        id: 'milky-mochi',
+        name: 'Milky Mochi',
+        subtitle: 'Mochi Milk',
+        category: 'food',
+        price: 49,
+        theme: 'milk',
+        emoji: '🥛',
+        art: getMochiIllustration('#fffdf7', '#fceabb', '#f7e5c6'),
+        description: 'Pillowy snow-white mochi filled with sweet, creamy Hokkaido-style milk cream.',
+        available: true
+      },
+      {
+        id: 'mochimel',
+        name: 'MochiMel',
+        subtitle: 'Mochi Caramel',
+        category: 'food',
+        price: 49,
+        theme: 'caramel',
+        emoji: '🍯',
+        art: getMochiIllustration('#f8c273', '#d97724', '#c96a1b'),
+        description: 'Chewy golden mochi swirled with buttery salted caramel drizzle.',
+        available: true
+      },
+      {
+        id: 'mochibe',
+        name: 'Mochibe',
+        subtitle: 'Mochi Ube',
+        category: 'food',
+        price: 49,
+        theme: 'ube',
+        emoji: '🍠',
+        art: getMochiIllustration('#a879e8', '#5e35b1', '#7e57c2'),
+        description: 'Authentic purple yam halaya tucked inside soft, fragrant ube mochi.',
+        available: true
+      },
+      {
+        id: 'mochidan',
+        name: 'MochiDan',
+        subtitle: 'Mochi Pandan',
+        category: 'food',
+        price: 49,
+        theme: 'pandan',
+        emoji: '🌿',
+        art: getMochiIllustration('#74c69d', '#2d6a4f', '#40916c'),
+        description: 'Sweet buko-pandan cream wrapped in fresh aromatic pandan mochi.',
+        available: true
+      },
+      {
+        id: 'mochi-pack',
+        name: 'Mochi Pack',
+        subtitle: 'All 5 Flavors in 1',
+        category: 'food',
+        price: 179,
+        theme: 'rainbow',
+        badge: 'Best Value',
+        emoji: '🍡',
+        art: getPackIllustration(),
+        description: 'Includes 1 Mochico, 1 Milky Mochi, 1 MochiMel, 1 Mochibe & 1 MochiDan!',
+        available: true
+      },
+      {
+        id: 'pineapple-juice',
+        name: 'Pineapple Juice',
+        subtitle: 'Chilled Tropical Cooler',
+        category: 'drink',
+        price: 25,
+        theme: 'pineapple',
+        emoji: '🍍',
+        art: getDrinkIllustration('#ffd166', '#fff3b0', '<circle cx="84" cy="36" r="11" fill="#ffb703" stroke="#4a2518" stroke-width="2.5"/>'),
+        description: 'Sweet, sunny tropical pineapple juice served ice-cold.',
+        available: true
+      },
+      {
+        id: 'lemonade-juice',
+        name: 'Lemonade Juice',
+        subtitle: 'Fresh Citrus Splash',
+        category: 'drink',
+        price: 25,
+        theme: 'lemonade',
+        emoji: '🍋',
+        art: getDrinkIllustration('#fef08a', '#ffffff', '<circle cx="84" cy="36" r="11" fill="#fde047" stroke="#4a2518" stroke-width="2.5"/>'),
+        description: 'Crisp, zesty house lemonade that pairs wonderfully with sweet mochi.',
+        available: true
+      },
+      {
+        id: 'apple-juice',
+        name: 'Apple Juice',
+        subtitle: 'Crisp Orchard Cooler',
+        category: 'drink',
+        price: 25,
+        theme: 'apple',
+        emoji: '🍎',
+        art: getDrinkIllustration('#f59e0b', '#fef3c7', '<circle cx="84" cy="36" r="11" fill="#ef4444" stroke="#4a2518" stroke-width="2.5"/><path d="M84,24 Q89,19 92,24" fill="none" stroke="#2f9e66" stroke-width="3" stroke-linecap="round"/>'),
+        description: 'Refreshing sweet red apple juice — an all-time favorite merienda drink.',
+        available: true
+      },
     ];
 
     const DEFAULT_DELIVERY_ZONES = [
@@ -736,7 +977,7 @@
 
     const sbClient = window.supabase.createClient(STORE_CONFIG.supabaseUrl, STORE_CONFIG.supabaseAnonKey);
 
-    let cart = JSON.parse(localStorage.getItem('mochi_bites_cart_v1') || '[]');
+    let cart = JSON.parse(localStorage.getItem('mochi_bites_cart_v2') || '[]');
     let currentUser = null;
     let currentSession = null;
     let savedProfile = null;
@@ -774,11 +1015,52 @@
       return /^09\d{9}$/.test(phone);
     }
 
+    // FLY-TO-CART ANIMATION
+    function animateAddToCart(sourceBtn, emoji) {
+      const cartBtn = document.getElementById('floatingCartBtn');
+      if (!sourceBtn || !cartBtn) return;
+
+      // Button tactile feedback
+      const originalText = sourceBtn.textContent;
+      sourceBtn.textContent = '✓ Added!';
+      sourceBtn.classList.add('added-pop');
+      setTimeout(() => {
+        sourceBtn.textContent = originalText;
+        sourceBtn.classList.remove('added-pop');
+      }, 650);
+
+      // Flying bubble particle
+      const startRect = sourceBtn.getBoundingClientRect();
+      const endRect = cartBtn.getBoundingClientRect();
+
+      const particle = document.createElement('div');
+      particle.className = 'fly-mochi-particle';
+      particle.textContent = emoji || '🍡';
+      const startX = startRect.left + startRect.width / 2 - 22;
+      const startY = startRect.top + startRect.height / 2 - 22;
+      particle.style.left = `${startX}px`;
+      particle.style.top = `${startY}px`;
+      document.body.appendChild(particle);
+
+      const deltaX = endRect.left + endRect.width / 2 - (startX + 22);
+      const deltaY = endRect.top + endRect.height / 2 - (startY + 22);
+
+      requestAnimationFrame(() => {
+        particle.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(0.35) rotate(360deg)`;
+        particle.style.opacity = '0.15';
+      });
+
+      setTimeout(() => {
+        particle.remove();
+        cartBtn.classList.remove('cart-bounce');
+        void cartBtn.offsetWidth;
+        cartBtn.classList.add('cart-bounce');
+      }, 600);
+    }
+
     async function initStoreConfig() {
-      // Populate immediately so dropdown is never empty or stuck on "Loading..."
       populateZoneDropdown();
 
-      // 1. Try Edge Function first
       try {
         const res = await callApi({ action: 'getStoreConfig' });
         const data = await res.json();
@@ -795,7 +1077,6 @@
         console.warn('Edge Function config fallback triggered:', e);
       }
 
-      // 2. Fallback: Query delivery_zones directly via Supabase JS client
       try {
         const { data: directZones, error } = await sbClient
           .from('delivery_zones')
@@ -878,6 +1159,7 @@
 
     function updateAuthHeaderUI() {
       const label = document.getElementById('accountHeaderLabel');
+      const headerLogout = document.getElementById('headerLogoutBtn');
       if (currentUser) {
         const display =
           savedProfile?.full_name ||
@@ -886,8 +1168,10 @@
           currentUser.phone ||
           'Account';
         label.textContent = display;
+        headerLogout.classList.remove('hidden');
       } else {
         label.textContent = 'Log In';
+        headerLogout.classList.add('hidden');
       }
     }
 
@@ -955,6 +1239,11 @@
       } else {
         openAuthModal();
       }
+    });
+
+    document.getElementById('headerLogoutBtn').addEventListener('click', async () => {
+      await sbClient.auth.signOut();
+      switchMainTab('menu');
     });
 
     document.getElementById('authMethodEmailTab').addEventListener('click', () => {
@@ -1056,11 +1345,6 @@
       });
     });
 
-    document.getElementById('logoutBtn').addEventListener('click', async () => {
-      await sbClient.auth.signOut();
-      switchMainTab('menu');
-    });
-
     function renderMenu() {
       const foodsGrid = document.getElementById('foodsGrid');
       const drinksGrid = document.getElementById('drinksGrid');
@@ -1074,6 +1358,7 @@
           card.innerHTML = `
             ${p.badge ? `<div class="best-value-ribbon">${p.badge}</div>` : ''}
             <div>
+              <div class="product-art-box">${p.art}</div>
               <h3 class="mochi-name">${p.name}</h3>
               <div class="mochi-sub">${p.subtitle}</div>
               <p class="mochi-desc">${p.description}</p>
@@ -1087,6 +1372,7 @@
           card.className = `drink-glass-card drink-${p.theme}`;
           card.innerHTML = `
             <div>
+              <div class="product-art-box">${p.art}</div>
               <h3 class="mochi-name">${p.name}</h3>
               <div class="mochi-sub">${p.subtitle}</div>
               <p class="mochi-desc">${p.description}</p>
@@ -1101,7 +1387,7 @@
     }
 
     function saveCart() {
-      localStorage.setItem('mochi_bites_cart_v1', JSON.stringify(cart));
+      localStorage.setItem('mochi_bites_cart_v2', JSON.stringify(cart));
       updateCartUI();
     }
 
@@ -1147,6 +1433,7 @@
         if (found) found.qty += 1;
         else cart.push({ id: prod.id, name: prod.name, category: prod.category, price: prod.price, qty: 1 });
         saveCart();
+        animateAddToCart(addBtn, prod.emoji);
         return;
       }
       const qtyBtn = e.target.closest('[data-qty-id]');
