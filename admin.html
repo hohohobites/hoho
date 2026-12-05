@@ -3,537 +3,493 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mocho Bites — Admin Order Queue</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <title>MOCHI BITES — Admin Kitchen & Delivery Manager</title>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-cream: #fff6fa;
-      --card-bg: #ffffff;
-      --pink-primary: #ff5c93;
-      --pink-soft: #ffe3ee;
-      --choco-dark: #4a2c2a;
-      --text-muted: #7c5c5a;
-      --pandan-green: #16a34a;
-      --border-soft: #f7cde0;
+      --bg: #fff9fc;
+      --card: #ffffff;
+      --choco: #4a2518;
+      --pink: #ff6fa5;
+      --pink-dark: #e64c86;
+      --purple: #8558c9;
+      --green: #2f9e66;
+      --red: #e53e3e;
+      --text: #432838;
+      --muted: #7a5c6e;
+      --border: #ffd6e6;
+      --font-display: 'Fredoka', sans-serif;
+      --font-body: 'Quicksand', sans-serif;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: 'Quicksand', sans-serif;
-      background: var(--bg-cream);
-      color: var(--choco-dark);
+      font-family: var(--font-body);
+      background: linear-gradient(180deg, #fffdf7 0%, #ffe4ee 100%);
+      color: var(--text);
       min-height: 100vh;
-      padding: 20px 16px 48px;
+      padding: 20px 16px 60px;
     }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
+    .container { max-width: 900px; margin: 0 auto; }
+    .header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: var(--card); padding: 16px 20px; border-radius: 24px; border: 2px solid var(--border);
+      margin-bottom: 18px; box-shadow: 0 8px 20px rgba(164, 128, 184, 0.14);
     }
-
+    h1, h2, h3 { font-family: var(--font-display); color: var(--choco); }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn {
+      font-family: var(--font-display); font-size: 0.95rem; padding: 10px 18px;
+      border-radius: 999px; border: 2px solid var(--border); background: #fff; color: var(--muted); cursor: pointer;
+    }
+    .tab-btn.active { background: var(--pink); color: #fff; border-color: var(--pink); }
+    .card {
+      background: var(--card); border-radius: 24px; padding: 18px; border: 2px solid var(--border);
+      margin-bottom: 14px; box-shadow: 0 8px 20px rgba(164, 128, 184, 0.12);
+    }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; font-family: var(--font-body); font-weight: 600; font-size: 0.95rem;
+      padding: 10px 12px; border-radius: 14px; border: 2px solid #f4cfe0; background: #fff9fc; outline: none;
+    }
+    .btn {
+      font-family: var(--font-display); font-size: 0.9rem; font-weight: 600;
+      padding: 10px 16px; border-radius: 999px; border: none; cursor: pointer;
+    }
+    .btn-pink { background: linear-gradient(135deg, var(--pink), var(--pink-dark)); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-gray { background: #f1e6ee; color: var(--choco); }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-family: var(--font-display); font-size: 0.78rem; background: #f3e8ff; color: var(--purple);
+    }
+    .badge.paid { background: #def7ec; color: #03543f; }
+    .badge.cancelled { background: #fde8e8; color: #9b1c1c; }
+    .order-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .zone-row {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding: 12px 14px; border-radius: 16px; background: #fff9fc; border: 1.5px solid #ffd6e6; margin-bottom: 8px;
+    }
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(67, 40, 56, 0.45); backdrop-filter: blur(4px);
+      z-index: 50; display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 26px; padding: 22px; max-width: 430px; width: 100%;
+      border: 3px solid var(--border); box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+    }
+    .error-msg { color: var(--red); font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; }
+    .admin-footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
     .hidden { display: none !important; }
-
-    header {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    header h1 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.75rem;
-      color: var(--choco-dark);
-    }
-
-    header p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .login-card {
-      max-width: 400px;
-      margin: 40px auto;
-      background: var(--card-bg);
-      border: 2px solid var(--border-soft);
-      border-radius: 24px;
-      padding: 28px 24px;
-      box-shadow: 0 10px 25px rgba(255, 92, 147, 0.08);
-    }
-
-    .login-card h2 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.35rem;
-      margin-bottom: 6px;
-      text-align: center;
-    }
-
-    .login-card p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    input[type="password"] {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 2px solid var(--border-soft);
-      font-family: inherit;
-      font-size: 1rem;
-      margin-bottom: 14px;
-      outline: none;
-    }
-
-    input[type="password"]:focus {
-      border-color: var(--pink-primary);
-    }
-
-    .primary-btn {
-      width: 100%;
-      padding: 12px 16px;
-      border: none;
-      border-radius: 14px;
-      background: var(--pink-primary);
-      color: #fff;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    .error-box {
-      background: #fee2e2;
-      color: #b91c1c;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .top-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .pill-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border-soft);
-      background: #fff;
-      color: var(--choco-dark);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 14px;
-    }
-
-    .filter-pill {
-      white-space: nowrap;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border-soft);
-      background: #fff;
-      color: var(--choco-dark);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .filter-pill.active {
-      background: var(--pink-primary);
-      color: #fff;
-      border-color: var(--pink-primary);
-    }
-
-    .order-card {
-      background: var(--card-bg);
-      border: 2px solid var(--border-soft);
-      border-radius: 22px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 18px rgba(74, 44, 42, 0.04);
-    }
-
-    .order-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 12px;
-      border-bottom: 1.5px dashed var(--border-soft);
-      margin-bottom: 12px;
-    }
-
-    .order-num {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.15rem;
-      color: var(--pink-primary);
-    }
-
-    .status-badge {
-      background: var(--pink-soft);
-      color: var(--choco-dark);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .order-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    @media (min-width: 680px) {
-      .order-grid {
-        grid-template-columns: 1.1fr 1fr;
-      }
-    }
-
-    .gcash-verify-box {
-      margin-top: 10px;
-      background: #eff6ff;
-      border: 1.5px solid #bfdbfe;
-      border-radius: 14px;
-      padding: 10px 12px;
-    }
-
-    .proof-thumb {
-      display: block;
-      max-width: 140px;
-      max-height: 140px;
-      border-radius: 10px;
-      margin-top: 8px;
-      border: 1.5px solid #93c5fd;
-      object-fit: cover;
-    }
-
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1.5px dashed var(--border-soft);
-    }
-
-    .act-btn {
-      padding: 9px 13px;
-      border: none;
-      border-radius: 12px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .act-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-confirm { background: #dbeafe; color: #1e40af; }
-    .btn-prepare { background: #fef3c7; color: #92400e; }
-    .btn-delivery { background: #e0e7ff; color: #3730a3; }
-    .btn-pickup { background: #f3e8ff; color: #6b21a8; }
-    .btn-complete { background: #dcfce7; color: #166534; }
-    .btn-cancel { background: #fee2e2; color: #991b1b; }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>🍡 Mocho Bites — Admin Queue</h1>
-      <p>Manage incoming orders & live customer statuses</p>
-    </header>
+    <div class="header">
+      <div>
+        <h1>🍡 MOCHI BITES Admin</h1>
+        <p style="font-size:0.86rem; color:var(--muted); font-weight:700;">Orders, Cancellation Reasons &amp; Delivery Location Manager</p>
+      </div>
+      <button type="button" id="refreshBtn" class="btn btn-gray hidden">🔄 Refresh</button>
+    </div>
 
-    <section id="loginBox" class="login-card">
-      <h2>🔐 Admin Login</h2>
-      <p>Enter your admin password to unlock the order queue.</p>
-      <div id="loginError" class="error-box hidden"></div>
-      <form id="adminLoginForm">
-        <input type="password" id="adminPasswordInput" placeholder="Admin Password" required />
-        <button type="submit" class="primary-btn">Unlock Dashboard →</button>
+    <!-- LOGIN CARD -->
+    <div id="loginCard" class="card" style="max-width:420px; margin:40px auto;">
+      <h2 style="margin-bottom:8px;">🔐 MOCHI BITES Admin Login</h2>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">Enter your Supabase <code>ADMIN_PASSWORD</code> secret to manage orders and delivery fees.</p>
+      <div id="loginError" class="error-msg hidden"></div>
+      <form id="loginForm">
+        <input type="password" id="adminPasswordInput" class="form-input" placeholder="Admin Password" required style="margin-bottom:12px;" />
+        <button type="submit" class="btn btn-pink" style="width:100%;">Unlock Dashboard</button>
       </form>
-    </section>
+    </div>
 
-    <section id="dashboardBox" class="hidden">
-      <div class="top-bar">
-        <div id="orderCountLabel" style="font-weight:700; font-size:0.92rem;">Loading orders...</div>
-        <div class="top-actions">
-          <button id="refreshOrdersBtn" class="pill-btn">🔄 Refresh</button>
-          <button id="logoutBtn" class="pill-btn">🚪 Lock</button>
+    <!-- DASHBOARD -->
+    <div id="dashboardWrap" class="hidden">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabOrdersBtn">📦 Live Orders</button>
+        <button type="button" class="tab-btn" id="tabZonesBtn">🗺️ Delivery Locations &amp; Fees</button>
+      </div>
+
+      <!-- TAB 1: ORDERS -->
+      <div id="ordersTab">
+        <div id="ordersList" class="order-grid"></div>
+      </div>
+
+      <!-- TAB 2: DELIVERY ZONES -->
+      <div id="zonesTab" class="hidden">
+        <div class="card">
+          <h3 style="margin-bottom:10px;" id="zoneFormTitle">➕ Add / Edit Delivery Location</h3>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">
+            Set shipping fee (e.g. Danao City = ₱30, Compostela = ₱35) and estimated delivery time shown at checkout.
+          </p>
+          <div id="zoneError" class="error-msg hidden"></div>
+          <form id="zoneForm">
+            <input type="hidden" id="zoneIdInput" />
+            <div class="form-row">
+              <div>
+                <label style="font-size:0.82rem; font-weight:700;">City / Municipality *</label>
+                <input type="text" id="zoneNameInput" class="form-input" placeholder="e.g. Danao City" required />
+              </div>
+              <div>
+                <label style="font-size:0.82rem; font-weight:700;">Shipping Fee (₱) *</label>
+                <input type="number" id="zoneFeeInput" class="form-input" min="0" step="1" placeholder="30" required />
+              </div>
+              <div>
+                <label style="font-size:0.82rem; font-weight:700;">Estimated Delivery Time *</label>
+                <input type="text" id="zoneEtaInput" class="form-input" placeholder="e.g. 1–2 hours or 1 day" required />
+              </div>
+              <div>
+                <label style="font-size:0.82rem; font-weight:700;">Status</label>
+                <select id="zoneActiveInput" class="form-select">
+                  <option value="true">Active (Visible)</option>
+                  <option value="false">Hidden (Inactive)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="submit" class="btn btn-pink">💾 Save Location</button>
+              <button type="button" id="resetZoneFormBtn" class="btn btn-gray">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:12px;">📍 Saved Delivery Zones</h3>
+          <div id="zonesList"></div>
         </div>
       </div>
+    </div>
 
-      <div id="statusFilterBar" class="filter-bar">
-        <button class="filter-pill active" data-filter="ALL">All Orders</button>
-        <button class="filter-pill" data-filter="Pending payment verification">⏳ Pending GCash</button>
-        <button class="filter-pill" data-filter="Order received">📥 Order Received</button>
-        <button class="filter-pill" data-filter="Order confirmed, being prepared">👩‍🍳 Preparing</button>
-        <button class="filter-pill" data-filter="Out for delivery">🛵 Out for Delivery</button>
-        <button class="filter-pill" data-filter="Ready for pickup, waiting for customer">🏫 Ready for Pickup</button>
-        <button class="filter-pill" data-filter="Completed">🎉 Completed</button>
-        <button class="filter-pill" data-filter="Cancelled">✖ Cancelled</button>
-      </div>
+    <div class="admin-footer">
+      🍡 MOCHI BITES — Admin Operations Portal
+    </div>
+  </div>
 
-      <div id="adminOrdersList"></div>
-    </section>
+  <!-- CANCELLATION REASON MODAL -->
+  <div id="cancelModalBackdrop" class="backdrop">
+    <div class="modal">
+      <h3 style="margin-bottom:6px; color:var(--red);">❌ Cancel Order <span id="cancelOrderNumLabel"></span></h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
+        Choose a cancellation reason. This will be shown to the customer on their tracking page and posted to Discord.
+      </p>
+      <div id="cancelModalError" class="error-msg hidden"></div>
+      <form id="cancelOrderForm">
+        <input type="hidden" id="cancelOrderIdInput" />
+        <div style="margin-bottom:12px;">
+          <label style="font-size:0.84rem; font-weight:700; display:block; margin-bottom:4px;">Reason for Cancellation *</label>
+          <select id="cancelReasonSelect" class="form-select" required>
+            <option value="">-- Select a reason --</option>
+            <option value="Out of stock">Out of stock</option>
+            <option value="Location too far">Location too far</option>
+            <option value="Payment not received">Payment not received</option>
+            <option value="Customer unreachable">Customer unreachable</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="font-size:0.84rem; font-weight:700; display:block; margin-bottom:4px;">Additional Note (Optional)</label>
+          <textarea id="cancelNoteInput" class="form-textarea" rows="2" placeholder="Add extra details for the customer..."></textarea>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button type="button" id="closeCancelModalBtn" class="btn btn-gray">Back</button>
+          <button type="submit" class="btn btn-red">Confirm Cancel Order</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script>
     const API_URL = 'https://rdfignbjrceuyiarvuuz.supabase.co/functions/v1/api';
-    const SUPABASE_ANON_KEY = 'sb_publishable_airSzEpavYssjD9omk2GDQ_iu-Lz0Z4';
-    const SESSION_KEY = 'mocho_admin_pass_session';
-    let adminPassword = sessionStorage.getItem(SESSION_KEY) || '';
-    let allOrders = [];
-    let currentFilter = 'ALL';
+    const ANON_KEY = 'sb_publishable_airSzEpavYssjD9omk2GDQ_iu-Lz0Z4';
+    let adminPassword = sessionStorage.getItem('mochi_admin_pw') || '';
+    let cachedZones = [];
 
-    async function callApi(payload) {
-      return fetch(API_URL, {
+    async function api(payload) {
+      const res = await fetch(API_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'apikey': SUPABASE_ANON_KEY,
-          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          apikey: ANON_KEY,
+          Authorization: `Bearer ${ANON_KEY}`,
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, password: adminPassword }),
       });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
     }
 
-    const loginBox = document.getElementById('loginBox');
-    const dashboardBox = document.getElementById('dashboardBox');
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function peso(v) {
+      return '₱' + Number(v || 0).toFixed(2).replace(/\.00$/, '');
     }
 
-    function formatPeso(val) {
-      return '₱' + Number(val || 0).toFixed(2).replace(/\.00$/, '');
-    }
-
-    if (adminPassword) {
-      loadOrders();
-    }
-
-    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const pass = document.getElementById('adminPasswordInput').value;
+      const pw = document.getElementById('adminPasswordInput').value;
       const errEl = document.getElementById('loginError');
       errEl.classList.add('hidden');
-
       try {
-        const res = await callApi({ action: 'adminLogin', password: pass });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Login failed');
-
-        adminPassword = pass;
-        sessionStorage.setItem(SESSION_KEY, pass);
-        loadOrders();
+        adminPassword = pw;
+        await api({ action: 'adminLogin' });
+        sessionStorage.setItem('mochi_admin_pw', pw);
+        unlockDashboard();
       } catch (err) {
-        errEl.textContent = err.message;
+        errEl.textContent = '⚠️ ' + err.message;
         errEl.classList.remove('hidden');
       }
     });
 
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      sessionStorage.removeItem(SESSION_KEY);
-      adminPassword = '';
-      dashboardBox.classList.add('hidden');
-      loginBox.classList.remove('hidden');
+    async function unlockDashboard() {
+      document.getElementById('loginCard').classList.add('hidden');
+      document.getElementById('dashboardWrap').classList.remove('hidden');
+      document.getElementById('refreshBtn').classList.remove('hidden');
+      await Promise.all([loadOrders(), loadZones()]);
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      loadOrders();
+      loadZones();
     });
 
-    document.getElementById('refreshOrdersBtn').addEventListener('click', loadOrders);
+    document.getElementById('tabOrdersBtn').addEventListener('click', () => {
+      document.getElementById('tabOrdersBtn').classList.add('active');
+      document.getElementById('tabZonesBtn').classList.remove('active');
+      document.getElementById('ordersTab').classList.remove('hidden');
+      document.getElementById('zonesTab').classList.add('hidden');
+    });
 
+    document.getElementById('tabZonesBtn').addEventListener('click', () => {
+      document.getElementById('tabZonesBtn').classList.add('active');
+      document.getElementById('tabOrdersBtn').classList.remove('active');
+      document.getElementById('zonesTab').classList.remove('hidden');
+      document.getElementById('ordersTab').classList.add('hidden');
+    });
+
+    // LOAD & RENDER ORDERS
     async function loadOrders() {
+      const listEl = document.getElementById('ordersList');
+      listEl.innerHTML = '<p style="font-weight:700; color:var(--muted);">Loading MOCHI BITES orders...</p>';
       try {
-        const res = await callApi({ action: 'adminListOrders', password: adminPassword });
-        const data = await res.json();
-        if (!res.ok) {
-          sessionStorage.removeItem(SESSION_KEY);
-          loginBox.classList.remove('hidden');
-          dashboardBox.classList.add('hidden');
+        const data = await api({ action: 'adminListOrders' });
+        const orders = data.orders || [];
+        if (orders.length === 0) {
+          listEl.innerHTML = '<div class="card">No orders yet.</div>';
           return;
         }
 
-        loginBox.classList.add('hidden');
-        dashboardBox.classList.remove('hidden');
-        allOrders = data.orders || [];
-        renderOrdersList();
+        const statuses = [
+          'Pending payment verification',
+          'Waiting for order confirmation',
+          'Order confirmed, being prepared',
+          'Out for delivery',
+          'Ready for pickup, waiting for customer',
+          'Completed',
+        ];
+
+        listEl.innerHTML = orders
+          .map((o) => {
+            const isCancelled = o.status === 'Cancelled';
+            const itemsHtml = (o.items || [])
+              .map((i) => `<li><strong>${i.qty}×</strong> ${i.name} (${peso(i.subtotal)})</li>`)
+              .join('');
+
+            return `
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                  <div>
+                    <h3>${o.order_number} — ${o.customer_name}</h3>
+                    <div style="font-size:0.86rem; color:var(--muted); font-weight:700;">📞 ${o.phone} • ${new Date(o.created_at).toLocaleString()}</div>
+                  </div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <span class="badge ${o.payment_status === 'paid' ? 'paid' : ''}">${o.payment_method.toUpperCase()} • ${o.payment_status}</span>
+                    <span class="badge ${isCancelled ? 'cancelled' : ''}">${o.status}</span>
+                  </div>
+                </div>
+
+                <div style="font-size:0.88rem; margin-bottom:8px;">
+                  <strong>Fulfillment:</strong> ${o.fulfillment_type === 'delivery' ? `🛵 Delivery — ${o.delivery_address}` : '🏫 Campus Pickup (CTU Danao)'}
+                  ${o.estimated_delivery_time ? `<br/><strong>⏱️ ETA:</strong> ${o.estimated_delivery_time}` : ''}
+                </div>
+
+                ${o.payment_method === 'gcash' ? `
+                  <div style="background:#eef6ff; padding:10px 12px; border-radius:14px; margin-bottom:10px; font-size:0.85rem;">
+                    <strong>GCash Ref #:</strong> ${o.gcash_reference || 'PayMongo Gateway'}
+                    ${o.payment_screenshot_url ? ` • <a href="${o.payment_screenshot_url}" target="_blank" rel="noopener">🖼️ View Receipt Screenshot</a>` : ''}
+                  </div>` : ''}
+
+                ${isCancelled && o.cancellation_reason ? `
+                  <div style="background:#fff5f5; border:1.5px solid #feb2b2; color:var(--red); padding:8px 12px; border-radius:12px; margin-bottom:10px; font-size:0.86rem;">
+                    <strong>❌ Cancelled:</strong> ${o.cancellation_reason} ${o.cancellation_note ? `(${o.cancellation_note})` : ''}
+                  </div>` : ''}
+
+                <ul style="margin:0 0 10px 18px; font-size:0.88rem;">${itemsHtml}</ul>
+
+                <div style="font-family:var(--font-display); font-size:1rem; margin-bottom:12px;">
+                  Subtotal: ${peso(o.subtotal)} + Shipping: ${peso(o.shipping_fee)} = <strong>Total: ${peso(o.total)}</strong>
+                </div>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <select class="form-select" style="max-width:290px;" onchange="handleStatusSelect('${o.id}', '${o.order_number}', this.value)">
+                    <option value="">-- Update Status --</option>
+                    ${statuses.map((st) => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                  </select>
+                  <button type="button" class="btn btn-red" onclick="openCancelModal('${o.id}', '${o.order_number}')">❌ Cancel Order</button>
+                </div>
+              </div>`;
+          })
+          .join('');
       } catch (err) {
-        alert('Failed to load orders: ' + err.message);
+        listEl.innerHTML = `<div class="card error-msg">${err.message}</div>`;
       }
     }
 
-    document.getElementById('statusFilterBar').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-filter]');
-      if (!btn) return;
-      document.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
-      btn.classList.add('active');
-      currentFilter = btn.dataset.filter;
-      renderOrdersList();
-    });
-
-    function renderOrdersList() {
-      const filtered =
-        currentFilter === 'ALL'
-          ? allOrders
-          : allOrders.filter((o) => o.status === currentFilter);
-
-      document.getElementById('orderCountLabel').textContent = `Showing ${filtered.length} of ${allOrders.length} total orders`;
-
-      const container = document.getElementById('adminOrdersList');
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="order-card" style="text-align:center; color:var(--text-muted);">No orders in this status yet.</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered
-        .map((order) => {
-          const created = new Date(order.created_at).toLocaleString('en-PH', {
-            month: 'short',
-            day: 'numeric',
-            hour: 'numeric',
-            minute: '2-digit',
-          });
-
-          const itemsHtml = (order.items || [])
-            .map(
-              (item) =>
-                `<div>• <strong>${item.qty}×</strong> ${escapeHtml(item.name)} (${formatPeso(item.subtotal)})</div>`
-            )
-            .join('');
-
-          const gcashSection =
-            order.payment_method === 'gcash'
-              ? `
-                <div class="gcash-verify-box">
-                  <div style="font-weight:700; color:#1e3a8a; font-size:0.86rem;">
-                    📱 GCash Ref #: <span style="font-size:1rem; letter-spacing:0.5px;">${escapeHtml(order.gcash_reference || 'N/A')}</span>
-                  </div>
-                  ${
-                    order.payment_screenshot_url
-                      ? `<a href="${escapeHtml(order.payment_screenshot_url)}" target="_blank" rel="noopener">
-                           <img src="${escapeHtml(order.payment_screenshot_url)}" alt="GCash Proof" class="proof-thumb" />
-                         </a>`
-                      : `<div style="font-size:0.78rem; color:#475569; margin-top:4px;">No screenshot attached</div>`
-                  }
-                </div>`
-              : '';
-
-          return `
-            <article class="order-card">
-              <div class="order-top">
-                <div>
-                  <span class="order-num">${escapeHtml(order.order_number)}</span>
-                  <span style="font-size:0.82rem; color:var(--text-muted); margin-left:8px;">${created}</span>
-                </div>
-                <span class="status-badge">${escapeHtml(order.status)}</span>
-              </div>
-
-              <div class="order-grid">
-                <div>
-                  <div style="font-weight:700; font-size:1rem;">👤 ${escapeHtml(order.customer_name)}</div>
-                  <div style="font-size:0.9rem; margin:2px 0;">📞 <a href="tel:${escapeHtml(order.phone)}">${escapeHtml(order.phone)}</a></div>
-                  <div style="font-size:0.9rem; margin-top:6px;">
-                    <strong>${order.fulfillment_type === 'delivery' ? '🛵 Delivery' : '🏫 Campus Pickup'}:</strong>
-                    ${
-                      order.fulfillment_type === 'delivery'
-                        ? escapeHtml(order.delivery_address)
-                        : 'CTU – Danao Campus'
-                    }
-                  </div>
-                  ${gcashSection}
-                </div>
-
-                <div style="background:#fff9fc; padding:12px; border-radius:16px; border:1.5px solid #ffd6e6;">
-                  <div style="font-weight:700; margin-bottom:6px;">🍡 Items</div>
-                  <div style="font-size:0.88rem; line-height:1.5;">${itemsHtml}</div>
-                  <div style="border-top:1px dashed #f4cfe0; margin-top:8px; padding-top:6px; font-weight:700;">
-                    Total: ${formatPeso(order.total)} (${order.payment_method.toUpperCase()})${order.is_first_order ? '<span style="color:var(--pandan-green); font-size:0.78rem;"> • 1st Order Free Ship</span>' : ''}
-                  </div>
-                </div>
-              </div>
-
-              <div class="actions-row">
-                ${
-                  order.payment_method === 'gcash'
-                    ? `<button class="act-btn btn-confirm" data-oid="${order.id}" data-next="Order confirmed, being prepared">✅ Confirm Payment</button>`
-                    : ''
-                }
-                <button class="act-btn btn-prepare" data-oid="${order.id}" data-next="Order confirmed, being prepared">👩‍🍳 Mark Preparing</button>
-                ${
-                  order.fulfillment_type === 'delivery'
-                    ? `<button class="act-btn btn-delivery" data-oid="${order.id}" data-next="Out for delivery">🛵 Out for Delivery</button>`
-                    : `<button class="act-btn btn-pickup" data-oid="${order.id}" data-next="Ready for pickup, waiting for customer">🏫 Ready for Pickup</button>`
-                }
-                <button class="act-btn btn-complete" data-oid="${order.id}" data-next="Completed">🎉 Complete</button>
-                <button class="act-btn btn-cancel" data-oid="${order.id}" data-next="Cancelled">✖ Cancel</button>
-              </div>
-            </article>`;
-        })
-        .join('');
-    }
-
-    document.getElementById('adminOrdersList').addEventListener('click', async (e) => {
-      const btn = e.target.closest('[data-oid]');
-      if (!btn) return;
-
-      const orderId = btn.dataset.oid;
-      const nextStatus = btn.dataset.next;
-
-      if (nextStatus === 'Cancelled' && !confirm('Are you sure you want to cancel this order?')) {
-        return;
-      }
-
-      btn.disabled = true;
+    async function handleStatusSelect(orderId, orderNum, newStatus) {
+      if (!newStatus) return;
       try {
-        const res = await callApi({
-          action: 'adminUpdateStatus',
-          password: adminPassword,
-          orderId,
-          status: nextStatus,
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Update failed');
-
+        await api({ action: 'adminUpdateStatus', orderId, status: newStatus });
         await loadOrders();
       } catch (err) {
-        alert('Error updating status: ' + err.message);
-        btn.disabled = false;
+        alert('Failed to update status: ' + err.message);
+      }
+    }
+
+    // CANCELLATION MODAL
+    function openCancelModal(orderId, orderNumber) {
+      document.getElementById('cancelOrderIdInput').value = orderId;
+      document.getElementById('cancelOrderNumLabel').textContent = orderNumber;
+      document.getElementById('cancelReasonSelect').value = '';
+      document.getElementById('cancelNoteInput').value = '';
+      document.getElementById('cancelModalError').classList.add('hidden');
+      document.getElementById('cancelModalBackdrop').classList.add('open');
+    }
+
+    document.getElementById('closeCancelModalBtn').addEventListener('click', () => {
+      document.getElementById('cancelModalBackdrop').classList.remove('open');
+    });
+
+    document.getElementById('cancelOrderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const orderId = document.getElementById('cancelOrderIdInput').value;
+      const reason = document.getElementById('cancelReasonSelect').value;
+      const note = document.getElementById('cancelNoteInput').value.trim();
+      const errEl = document.getElementById('cancelModalError');
+      errEl.classList.add('hidden');
+
+      if (!reason) {
+        errEl.textContent = '⚠️ Please choose a cancellation reason.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        await api({
+          action: 'adminUpdateStatus',
+          orderId,
+          status: 'Cancelled',
+          cancellationReason: reason,
+          cancellationNote: note,
+        });
+        document.getElementById('cancelModalBackdrop').classList.remove('open');
+        await loadOrders();
+      } catch (err) {
+        errEl.textContent = '⚠️ ' + err.message;
+        errEl.classList.remove('hidden');
       }
     });
 
-    setInterval(() => {
-      if (adminPassword && !dashboardBox.classList.contains('hidden')) {
-        loadOrders();
+    // DELIVERY ZONES MANAGER
+    async function loadZones() {
+      const listEl = document.getElementById('zonesList');
+      try {
+        const data = await api({ action: 'adminListZones' });
+        cachedZones = data.zones || [];
+        if (cachedZones.length === 0) {
+          listEl.innerHTML = '<p style="color:var(--muted);">No delivery zones configured yet.</p>';
+          return;
+        }
+        listEl.innerHTML = cachedZones
+          .map(
+            (z) => `
+            <div class="zone-row">
+              <div>
+                <strong>${z.name}</strong> — <span style="color:var(--pink-dark); font-weight:700;">${peso(z.shipping_fee)}</span>
+                <div style="font-size:0.82rem; color:var(--muted);">⏱️ Est. delivery: ${z.estimated_time} • ${z.is_active ? '🟢 Active' : '⚪ Hidden'}</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-gray" onclick="editZone('${z.id}')">✏️ Edit</button>
+                <button type="button" class="btn btn-red" onclick="deleteZone('${z.id}', '${z.name}')">🗑️ Delete</button>
+              </div>
+            </div>`
+          )
+          .join('');
+      } catch (err) {
+        listEl.innerHTML = `<div class="error-msg">${err.message}</div>`;
       }
-    }, 15000);
+    }
+
+    function editZone(id) {
+      const z = cachedZones.find((item) => item.id === id);
+      if (!z) return;
+      document.getElementById('zoneIdInput').value = z.id;
+      document.getElementById('zoneNameInput').value = z.name;
+      document.getElementById('zoneFeeInput').value = z.shipping_fee;
+      document.getElementById('zoneEtaInput').value = z.estimated_time;
+      document.getElementById('zoneActiveInput').value = String(z.is_active);
+      document.getElementById('zoneFormTitle').textContent = `✏️ Edit Location: ${z.name}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('resetZoneFormBtn').addEventListener('click', () => {
+      document.getElementById('zoneForm').reset();
+      document.getElementById('zoneIdInput').value = '';
+      document.getElementById('zoneFormTitle').textContent = '➕ Add / Edit Delivery Location';
+    });
+
+    document.getElementById('zoneForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('zoneError');
+      errEl.classList.add('hidden');
+
+      try {
+        await api({
+          action: 'adminSaveZone',
+          id: document.getElementById('zoneIdInput').value || null,
+          name: document.getElementById('zoneNameInput').value.trim(),
+          shipping_fee: Number(document.getElementById('zoneFeeInput').value),
+          estimated_time: document.getElementById('zoneEtaInput').value.trim(),
+          is_active: document.getElementById('zoneActiveInput').value === 'true',
+        });
+        document.getElementById('resetZoneFormBtn').click();
+        await loadZones();
+      } catch (err) {
+        errEl.textContent = '⚠️ ' + err.message;
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    async function deleteZone(id, name) {
+      if (!confirm(`Delete delivery location "${name}"?`)) return;
+      try {
+        await api({ action: 'adminDeleteZone', id });
+        await loadZones();
+      } catch (err) {
+        alert('Error deleting zone: ' + err.message);
+      }
+    }
+
+    if (adminPassword) {
+      api({ action: 'adminLogin' })
+        .then(unlockDashboard)
+        .catch(() => sessionStorage.removeItem('mochi_admin_pw'));
+    }
   </script>
 </body>
 </html>
