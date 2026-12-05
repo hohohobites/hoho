@@ -391,7 +391,7 @@
     <main id="menuView">
       <section aria-labelledby="foodsHeading">
         <div class="section-header">
-          <h2 class="section-title" id="foodsHeading">🍡 Puffy Mochi Bites</h2>
+          <h2 class="section-title" id="foodsHeading">🍡 Puffy Mocho Bites</h2>
           <span class="section-tag">Freshly Made</span>
         </div>
         <div class="products-grid" id="foodsGrid"></div>
@@ -442,7 +442,16 @@
             <div class="form-group">
               <label class="form-label" for="deliveryZoneSelect">City / Municipality *</label>
               <select class="form-select" id="deliveryZoneSelect">
-                <option value="">Loading delivery areas...</option>
+                <option value="">-- Select City / Municipality --</option>
+                <option value="Danao City">Danao City — ₱30 (1–2 hours)</option>
+                <option value="Compostela">Compostela — ₱35 (2–3 hours)</option>
+                <option value="Carmen">Carmen — ₱35 (2–3 hours)</option>
+                <option value="Liloan">Liloan — ₱45 (3–4 hours)</option>
+                <option value="Catmon">Catmon — ₱45 (3–4 hours)</option>
+                <option value="Consolacion">Consolacion — ₱55 (4–6 hours)</option>
+                <option value="Sogod">Sogod — ₱55 (4–6 hours)</option>
+                <option value="Mandaue City">Mandaue City — ₱70 (1 day)</option>
+                <option value="Cebu City">Cebu City — ₱85 (1 day)</option>
               </select>
             </div>
 
@@ -706,6 +715,18 @@
       { id: 'nestea-juice', name: 'Nestea Juice', subtitle: 'Classic Iced Tea', category: 'drink', price: 25, theme: 'nestea', description: 'Refreshing lemon iced tea — an all-time favorite merienda drink.', available: true },
     ];
 
+    const DEFAULT_DELIVERY_ZONES = [
+      { id: 'Danao City', name: 'Danao City', shipping_fee: 30, estimated_time: '1–2 hours' },
+      { id: 'Compostela', name: 'Compostela', shipping_fee: 35, estimated_time: '2–3 hours' },
+      { id: 'Carmen', name: 'Carmen', shipping_fee: 35, estimated_time: '2–3 hours' },
+      { id: 'Liloan', name: 'Liloan', shipping_fee: 45, estimated_time: '3–4 hours' },
+      { id: 'Catmon', name: 'Catmon', shipping_fee: 45, estimated_time: '3–4 hours' },
+      { id: 'Consolacion', name: 'Consolacion', shipping_fee: 55, estimated_time: '4–6 hours' },
+      { id: 'Sogod', name: 'Sogod', shipping_fee: 55, estimated_time: '4–6 hours' },
+      { id: 'Mandaue City', name: 'Mandaue City', shipping_fee: 70, estimated_time: '1 day' },
+      { id: 'Cebu City', name: 'Cebu City', shipping_fee: 85, estimated_time: '1 day' },
+    ];
+
     const STORE_CONFIG = {
       apiEndpoint: 'https://rdfignbjrceuyiarvuuz.supabase.co/functions/v1/api',
       supabaseUrl: 'https://rdfignbjrceuyiarvuuz.supabase.co',
@@ -719,7 +740,7 @@
     let currentUser = null;
     let currentSession = null;
     let savedProfile = null;
-    let deliveryZones = [];
+    let deliveryZones = [...DEFAULT_DELIVERY_ZONES];
     let paymentMode = 'manual';
     let fulfillmentType = 'delivery';
     let paymentMethod = 'cod';
@@ -754,26 +775,48 @@
     }
 
     async function initStoreConfig() {
+      // Populate immediately so dropdown is never empty or stuck on "Loading..."
+      populateZoneDropdown();
+
+      // 1. Try Edge Function first
       try {
         const res = await callApi({ action: 'getStoreConfig' });
         const data = await res.json();
         if (res.ok) {
           paymentMode = data.paymentMode || 'manual';
-          deliveryZones = data.deliveryZones || [];
-          populateZoneDropdown();
+          if (Array.isArray(data.deliveryZones) && data.deliveryZones.length > 0) {
+            deliveryZones = data.deliveryZones;
+            populateZoneDropdown();
+          }
           updatePaymentUi();
+          return;
         }
       } catch (e) {
-        console.warn('Could not load store config:', e);
+        console.warn('Edge Function config fallback triggered:', e);
+      }
+
+      // 2. Fallback: Query delivery_zones directly via Supabase JS client
+      try {
+        const { data: directZones, error } = await sbClient
+          .from('delivery_zones')
+          .select('*')
+          .eq('is_active', true)
+          .order('shipping_fee', { ascending: true })
+          .order('name', { ascending: true });
+
+        if (!error && Array.isArray(directZones) && directZones.length > 0) {
+          deliveryZones = directZones;
+          populateZoneDropdown();
+        }
+      } catch (e) {
+        console.warn('Direct Supabase zones query fallback:', e);
       }
     }
 
     function populateZoneDropdown() {
       const sel = document.getElementById('deliveryZoneSelect');
-      if (deliveryZones.length === 0) {
-        sel.innerHTML = `<option value="">No active delivery areas available</option>`;
-        return;
-      }
+      const previousVal = sel.value;
+
       sel.innerHTML =
         `<option value="">-- Select City / Municipality --</option>` +
         deliveryZones
@@ -783,8 +826,10 @@
           )
           .join('');
 
-      if (savedProfile?.last_zone_id) {
+      if (savedProfile?.last_zone_id && deliveryZones.some((z) => z.id === savedProfile.last_zone_id)) {
         sel.value = savedProfile.last_zone_id;
+      } else if (previousVal && deliveryZones.some((z) => z.id === previousVal)) {
+        sel.value = previousVal;
       } else if (deliveryZones[0]) {
         sel.value = deliveryZones[0].id;
       }
@@ -794,7 +839,7 @@
 
     function getSelectedZone() {
       const zoneId = document.getElementById('deliveryZoneSelect').value;
-      return deliveryZones.find((z) => z.id === zoneId) || null;
+      return deliveryZones.find((z) => z.id === zoneId || z.name === zoneId) || null;
     }
 
     function updateSelectedZoneEta() {
@@ -1282,6 +1327,7 @@
 
       const customerName = document.getElementById('customerName').value.trim();
       const phone = normalizePhone(document.getElementById('customerPhone').value);
+      const selectedZone = getSelectedZone();
       const deliveryZoneId = document.getElementById('deliveryZoneSelect').value;
       const barangay = document.getElementById('deliveryBarangay').value.trim();
       const streetAddress = document.getElementById('deliveryStreet').value.trim();
@@ -1317,6 +1363,7 @@
           phone,
           fulfillmentType,
           deliveryZoneId: fulfillmentType === 'delivery' ? deliveryZoneId : null,
+          cityMunicipality: fulfillmentType === 'delivery' ? selectedZone?.name : null,
           barangay: fulfillmentType === 'delivery' ? barangay : null,
           streetAddress: fulfillmentType === 'delivery' ? streetAddress : null,
           paymentMethod,
