@@ -1,9 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>MOCHI BITES — Dreamy Dessert Cloud World</title>
+  <title>MOCHI — Dreamy Dessert Cloud World</title>
+  <meta property="og:title" content="MOCHI — Handcrafted Cloud-Soft Treats & Refreshing Coolers" />
+  <meta property="og:description" content="Squishy cloud-soft mochi bites and refreshing coolers delivered fresh from CTU Danao & nearby areas." />
+  <meta property="og:type" content="website" />
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="" />
+  <meta id="dynamicOgImage" property="og:image" content="" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -11,24 +17,57 @@
 
   <style>
     :root {
-      --sky-cream: #fffdf7;
-      --sky-pink: #ffe4ee;
-      --sky-lavender: #ede4ff;
+      --sky-top: #fffdf7;
+      --sky-mid: #ffe4ee;
+      --sky-bot: #ede4ff;
+      --sky-peach: #ffeadb;
+      --surface-glass: rgba(255, 255, 255, 0.82);
+      --surface-solid: #ffffff;
+      --surface-soft: #fff8fc;
       --cloud-white: #ffffff;
       --cloud-shadow: rgba(164, 128, 184, 0.16);
       --choco-dark: #4a2518;
       --choco-mid: #6d3826;
-      --berry-pink: #ff6fa5;
-      --berry-pink-dark: #e64c86;
-      --ube-purple: #8558c9;
-      --text-main: #432838;
-      --text-muted: #7a5c6e;
-      --border-soft: rgba(255, 182, 210, 0.45);
-      --danger: #e53e3e;
-      --success: #2f9e66;
+      --berry-pink: #ff5d9e;
+      --berry-pink-dark: #d93b7b;
+      --ube-purple: #7c4dff;
+      --text-main: #3d2233;
+      --text-muted: #6f5264;
+      --border-soft: rgba(255, 175, 208, 0.55);
+      --danger: #d93025;
+      --success: #1e8e5a;
+      --blob-1: rgba(255, 182, 213, 0.42);
+      --blob-2: rgba(196, 176, 255, 0.38);
+      --blob-3: rgba(255, 218, 185, 0.42);
       --font-display: 'Fredoka', cursive, sans-serif;
       --font-body: 'Quicksand', sans-serif;
       --radius-pill: 999px;
+      --focus-ring: 0 0 0 3px rgba(255, 93, 158, 0.45);
+    }
+
+    html[data-theme="dark"] {
+      --sky-top: #161026;
+      --sky-mid: #231738;
+      --sky-bot: #2e1d47;
+      --sky-peach: #36203d;
+      --surface-glass: rgba(34, 24, 54, 0.84);
+      --surface-solid: #281c40;
+      --surface-soft: #31234d;
+      --cloud-white: rgba(215, 198, 255, 0.14);
+      --cloud-shadow: rgba(8, 4, 18, 0.45);
+      --choco-dark: #ffe8f2;
+      --choco-mid: #f7c6db;
+      --berry-pink: #ff6fa8;
+      --berry-pink-dark: #ff4791;
+      --ube-purple: #b794ff;
+      --text-main: #f8eff6;
+      --text-muted: #cbb8d6;
+      --border-soft: rgba(183, 148, 255, 0.28);
+      --danger: #ff7b7b;
+      --success: #5ce0a0;
+      --blob-1: rgba(255, 111, 168, 0.18);
+      --blob-2: rgba(133, 88, 201, 0.24);
+      --blob-3: rgba(255, 179, 128, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -36,181 +75,467 @@
     body {
       font-family: var(--font-body);
       color: var(--text-main);
-      background: linear-gradient(180deg, var(--sky-cream) 0%, var(--sky-pink) 48%, var(--sky-lavender) 100%);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 40%, var(--sky-peach) 72%, var(--sky-bot) 100%);
       background-attachment: fixed;
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 104px;
+      padding-bottom: 108px;
+      transition: background 0.35s ease, color 0.3s ease;
     }
 
-    .sky-backdrop { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-    .cloud { position: absolute; background: var(--cloud-white); border-radius: 100px; opacity: 0.72; filter: drop-shadow(0 8px 18px var(--cloud-shadow)); animation: driftCloud linear infinite; }
-    .cloud::before, .cloud::after { content: ''; position: absolute; background: var(--cloud-white); border-radius: 50%; }
-    .cloud-1 { width: 140px; height: 44px; top: 11%; left: -160px; animation-duration: 38s; }
-    .cloud-1::before { width: 64px; height: 64px; top: -30px; left: 22px; }
-    .cloud-1::after { width: 48px; height: 48px; top: -20px; left: 72px; }
-    .cloud-2 { width: 180px; height: 54px; top: 36%; left: -200px; opacity: 0.55; animation-duration: 52s; animation-delay: -14s; }
-    .cloud-2::before { width: 82px; height: 82px; top: -38px; left: 28px; }
-    .cloud-2::after { width: 62px; height: 62px; top: -26px; left: 94px; }
-    @keyframes driftCloud { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 260px)); } }
+    :focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
-    .choco-drip-wrap { position: relative; width: 100%; z-index: 2; line-height: 0; }
-    .choco-drip-svg { width: 100%; height: 64px; display: block; filter: drop-shadow(0 6px 12px rgba(74, 37, 24, 0.22)); }
-
-    .container { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; padding: 0 16px; }
-    .hero { text-align: center; padding: 6px 8px 14px; }
-
-    .top-bar-row {
+    /* LOADING SCREEN */
+    #appLoader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(180deg, #fffdf7 0%, #ffe4ee 55%, #ede4ff 100%);
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    html[data-theme="dark"] #appLoader {
+      background: linear-gradient(180deg, #161026 0%, #231738 55%, #2e1d47 100%);
+    }
+    #appLoader.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-mascot {
+      width: 112px;
+      height: 112px;
+      animation: loaderSquishBounce 0.9s infinite cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes loaderSquishBounce {
+      0%, 100% { transform: translateY(0) scale(1.08, 0.9); }
+      45% { transform: translateY(-22px) scale(0.92, 1.1); }
+    }
+    .loader-text {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--choco-dark);
+      letter-spacing: 0.02em;
     }
 
-    .top-nav-pills {
+    /* PARALLAX SKY & BLOBS */
+    .sky-backdrop { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .color-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(64px);
+      opacity: 0.85;
+      will-change: transform;
+    }
+    .blob-a { width: 340px; height: 340px; background: var(--blob-1); top: 8%; left: -80px; }
+    .blob-b { width: 380px; height: 380px; background: var(--blob-2); top: 42%; right: -100px; }
+    .blob-c { width: 320px; height: 320px; background: var(--blob-3); bottom: 6%; left: 12%; }
+
+    .cloud {
+      position: absolute;
+      background: var(--cloud-white);
+      border-radius: 100px;
+      opacity: 0.78;
+      filter: drop-shadow(0 8px 18px var(--cloud-shadow));
+      animation: driftCloud linear infinite;
+      will-change: transform;
+    }
+    .cloud::before, .cloud::after { content: ''; position: absolute; background: var(--cloud-white); border-radius: 50%; }
+    .cloud-slow { width: 190px; height: 54px; top: 12%; left: -210px; animation-duration: 58s; }
+    .cloud-slow::before { width: 84px; height: 84px; top: -38px; left: 28px; }
+    .cloud-slow::after { width: 64px; height: 64px; top: -26px; left: 96px; }
+
+    .cloud-med { width: 145px; height: 42px; top: 34%; left: -170px; animation-duration: 40s; animation-delay: -15s; }
+    .cloud-med::before { width: 64px; height: 64px; top: -30px; left: 22px; }
+    .cloud-med::after { width: 48px; height: 48px; top: -20px; left: 74px; }
+
+    .cloud-fast { width: 110px; height: 32px; top: 64%; left: -140px; animation-duration: 28s; animation-delay: -8s; }
+    .cloud-fast::before { width: 48px; height: 48px; top: -22px; left: 16px; }
+    .cloud-fast::after { width: 38px; height: 38px; top: -15px; left: 54px; }
+
+    @keyframes driftCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 280px)); }
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 0.95rem;
+      opacity: 0.65;
+      animation: twinkleFloat 4.2s ease-in-out infinite;
+    }
+    @keyframes twinkleFloat {
+      0%, 100% { transform: translateY(0) scale(0.9); opacity: 0.45; }
+      50% { transform: translateY(-10px) scale(1.15); opacity: 0.95; }
+    }
+
+    /* STICKY FROSTED HEADER */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 2px solid var(--border-soft);
+      box-shadow: 0 6px 24px var(--cloud-shadow);
+      transition: padding 0.25s ease, background 0.3s ease;
+      padding: 10px 16px;
+    }
+    .sticky-header.shrunk {
+      padding: 6px 16px;
+      box-shadow: 0 8px 26px var(--cloud-shadow);
+    }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-lockup {
       display: inline-flex;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(10px);
-      padding: 5px;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 2px 6px;
+      border-radius: 20px;
+      min-height: 44px;
+    }
+    .brand-logo-svg {
+      width: 46px;
+      height: 46px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      flex-shrink: 0;
+    }
+    .sticky-header.shrunk .brand-logo-svg {
+      width: 38px;
+      height: 38px;
+    }
+    .brand-lockup:hover .brand-logo-svg,
+    .brand-logo-svg.wiggle {
+      animation: mascotWiggle 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .brand-logo-svg.happy-hop {
+      animation: mascotHappyHop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes mascotWiggle {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-12deg) scale(1.1, 0.92); }
+      55% { transform: rotate(10deg) scale(0.94, 1.08); }
+      80% { transform: rotate(-5deg) scale(1.03); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    @keyframes mascotHappyHop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-10px) scale(1.14, 0.92); }
+      70% { transform: translateY(-3px) scale(0.96, 1.06); }
+    }
+
+    /* Mascot Eye Blink */
+    .mascot-eye {
+      transform-origin: center;
+      animation: mascotBlink 4.8s infinite;
+    }
+    @keyframes mascotBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.58rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #4a2518;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9), 0 4px 10px rgba(255, 93, 158, 0.25);
+      transition: font-size 0.25s ease;
+    }
+    html[data-theme="dark"] .brand-wordmark {
+      color: #ffe8f2;
+      text-shadow: 0 2px 0 #4a2518, 0 4px 14px rgba(255, 111, 168, 0.45);
+    }
+    .sticky-header.shrunk .brand-wordmark { font-size: 1.35rem; }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-solid);
+      padding: 4px;
       border-radius: var(--radius-pill);
       border: 2px solid var(--border-soft);
-      box-shadow: 0 6px 18px var(--cloud-shadow);
-      gap: 4px;
-      flex-wrap: wrap;
-      justify-content: center;
+    }
+    @media (min-width: 768px) {
+      .desktop-nav { display: inline-flex; }
     }
 
     .nav-pill-btn {
       font-family: var(--font-display);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 7px 14px;
+      padding: 8px 16px;
+      min-height: 40px;
       border-radius: var(--radius-pill);
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
     }
-
     .nav-pill-btn.active {
       background: linear-gradient(135deg, var(--berry-pink), #ff8fb8);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(255, 111, 165, 0.35);
+      box-shadow: 0 4px 12px rgba(255, 93, 158, 0.35);
     }
 
-    .user-actions-group {
-      display: inline-flex;
+    .header-actions {
+      display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
-      justify-content: center;
     }
 
-    .account-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #ffffff;
-      border: 2px solid #ffd2e4;
-      color: var(--choco-dark);
-      font-family: var(--font-display);
-      font-size: 0.84rem;
-      padding: 7px 14px;
+    .icon-pill-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
       border-radius: var(--radius-pill);
+      border: 2px solid var(--border-soft);
+      background: var(--surface-solid);
+      color: var(--text-main);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       cursor: pointer;
       box-shadow: 0 4px 12px var(--cloud-shadow);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+    .icon-pill-btn:active { transform: scale(0.93); }
 
+    .header-cart-btn {
+      background: linear-gradient(135deg, var(--berry-pink), var(--berry-pink-dark));
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.7);
+    }
     .header-logout-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
       background: #ffe4ee;
-      border: 2px solid #ffb8d2;
-      color: var(--berry-pink-dark);
-      font-family: var(--font-display);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      box-shadow: 0 4px 10px var(--cloud-shadow);
-      transition: transform 0.15s ease, background 0.2s ease;
+      color: #b82962;
+      border-color: #ffb8d2;
     }
-    .header-logout-btn:hover { background: #ffd2e4; transform: translateY(-1px); }
+    html[data-theme="dark"] .header-logout-btn {
+      background: #47223c;
+      color: #ff9ec5;
+      border-color: #783863;
+    }
 
-    .brand-logo-badge {
-      display: inline-flex;
+    /* WAVY CHOCOLATE DRIP DIVIDER */
+    .choco-drip-wrap { position: relative; width: 100%; z-index: 2; line-height: 0; }
+    .choco-drip-svg { width: 100%; height: 48px; display: block; filter: drop-shadow(0 6px 12px rgba(74, 37, 24, 0.2)); }
+
+    .container { position: relative; z-index: 2; max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+    /* HERO SECTION WITH ORBITING FLAVOR MOCHI */
+    .hero-section {
+      display: grid;
+      grid-template-columns: 1fr;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: #ffffff;
-      border: 3px solid #ffd2e4;
-      border-radius: 30px;
-      padding: 8px 22px;
-      box-shadow: 0 10px 24px rgba(255, 111, 165, 0.22);
-      margin-bottom: 6px;
+      gap: 20px;
+      text-align: center;
+      padding: 18px 8px 24px;
+    }
+    @media (min-width: 820px) {
+      .hero-section {
+        grid-template-columns: 1.15fr 0.85fr;
+        text-align: left;
+        padding: 28px 12px 32px;
+      }
     }
 
-    .brand-title {
+    .hero-headline {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 7.5vw, 3rem);
+      font-size: clamp(2rem, 6vw, 3.1rem);
       font-weight: 700;
-      letter-spacing: 0.03em;
+      line-height: 1.1;
       color: var(--choco-dark);
-      text-shadow: 0 2px 0 #ffffff;
-      line-height: 1.08;
+      margin-bottom: 10px;
+    }
+    .hero-tagline {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
     }
 
-    .brand-subtitle { font-weight: 700; font-size: 0.98rem; color: var(--text-muted); margin-top: 6px; }
-
-    .promo-cloud-banner {
-      background: #ffffff;
+    .promo-ribbon {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-solid);
       border-radius: var(--radius-pill);
       padding: 10px 18px;
-      margin: 12px auto 18px;
+      margin-bottom: 18px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-family: var(--font-display);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--berry-pink-dark);
-      box-shadow: 0 8px 22px rgba(255, 111, 165, 0.2);
-      border: 2px solid #ffd2e4;
+      box-shadow: 0 8px 22px rgba(255, 93, 158, 0.22);
+      border: 2px solid var(--border-soft);
+      animation: ribbonPulse 2.8s ease-in-out infinite;
+    }
+    .promo-ribbon::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+      animation: ribbonShimmer 3.2s infinite;
+    }
+    @keyframes ribbonPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
+    }
+    @keyframes ribbonShimmer {
+      0% { left: -100%; }
+      60%, 100% { left: 150%; }
     }
 
-    .section-header { display: flex; align-items: center; justify-content: space-between; margin: 22px 0 14px; }
-    .section-title { font-family: var(--font-display); font-size: 1.4rem; color: var(--choco-dark); display: flex; align-items: center; gap: 8px; }
-    .section-tag { font-size: 0.78rem; font-weight: 700; background: rgba(255, 255, 255, 0.85); color: var(--ube-purple); padding: 4px 12px; border-radius: var(--radius-pill); border: 1.5px solid rgba(133, 88, 201, 0.25); }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    @media (min-width: 820px) {
+      .hero-cta-row { justify-content: flex-start; }
+    }
 
-    .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    @media (max-width: 380px) { .products-grid { grid-template-columns: 1fr; } }
+    .hero-orbit-stage {
+      position: relative;
+      width: 270px;
+      height: 270px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-center-mochi {
+      width: 148px;
+      height: 148px;
+      animation: heroFloat 3.6s ease-in-out infinite;
+      filter: drop-shadow(0 16px 24px rgba(74, 37, 24, 0.22));
+    }
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .orbit-mochi {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--surface-solid);
+      border: 2px solid var(--border-soft);
+      box-shadow: 0 8px 18px var(--cloud-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      animation: orbitBob 3s ease-in-out infinite;
+    }
+    .orbit-1 { top: 6px; left: 50%; transform: translateX(-50%); animation-delay: 0s; }
+    .orbit-2 { top: 34%; right: 4px; animation-delay: -0.6s; }
+    .orbit-3 { bottom: 14px; right: 26px; animation-delay: -1.2s; }
+    .orbit-4 { bottom: 14px; left: 26px; animation-delay: -1.8s; }
+    .orbit-5 { top: 34%; left: 4px; animation-delay: -2.4s; }
+    @keyframes orbitBob {
+      0%, 100% { margin-top: 0; }
+      50% { margin-top: -8px; }
+    }
+
+    /* SCALLOPED & CLOUD SECTION DIVIDERS */
+    .cloud-divider {
+      width: 100%;
+      height: 28px;
+      margin: 10px 0 4px;
+      opacity: 0.85;
+    }
+
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 16px; }
+    .section-title { font-family: var(--font-display); font-size: 1.5rem; color: var(--choco-dark); display: flex; align-items: center; gap: 8px; }
+    .section-tag { font-size: 0.8rem; font-weight: 700; background: var(--surface-solid); color: var(--ube-purple); padding: 5px 14px; border-radius: var(--radius-pill); border: 1.5px solid var(--border-soft); }
+
+    /* SCROLL REVEAL */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* SQUISH MICRO-INTERACTION */
+    .squish-target {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+    .squish-target:active {
+      transform: scale(0.95, 0.92);
+    }
+
+    /* PRODUCT GRIDS */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .products-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    }
+    @media (max-width: 360px) {
+      .products-grid { grid-template-columns: 1fr; }
+    }
 
     .mochi-card {
       position: relative;
-      background: #ffffff;
-      border-radius: 30px;
+      background: var(--surface-solid);
+      border-radius: 28px;
       padding: 16px 14px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 10px 22px var(--cloud-shadow);
-      border: 2.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 24px var(--cloud-shadow);
+      border: 2.5px solid var(--border-soft);
       overflow: hidden;
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
     }
-    .mochi-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(164, 128, 184, 0.24); }
+    .mochi-card:hover { transform: translateY(-4px); }
 
-    .mochi-card.theme-chocolate { background: linear-gradient(180deg, #fff5f1 0%, #f8e5de 100%); border-color: #d7b2a6; }
-    .mochi-card.theme-milk { background: linear-gradient(180deg, #ffffff 0%, #fff8eb 100%); border-color: #f3e3c3; }
-    .mochi-card.theme-caramel { background: linear-gradient(180deg, #fffaf0 0%, #ffedd1 100%); border-color: #f2c583; }
-    .mochi-card.theme-ube { background: linear-gradient(180deg, #fbf7ff 0%, #efe2ff 100%); border-color: #cbb0f5; }
-    .mochi-card.theme-pandan { background: linear-gradient(180deg, #f4fff9 0%, #dcf7e8 100%); border-color: #9ae0ba; }
-    .mochi-card.theme-rainbow { background: linear-gradient(135deg, #ffe6f0 0%, #fff5d6 35%, #e2f9ec 70%, #ede3ff 100%); border-color: #ffb6d5; grid-column: span 2; }
-    @media (max-width: 380px) { .mochi-card.theme-rainbow { grid-column: span 1; } }
+    html[data-theme="light"] .mochi-card.theme-chocolate { background: linear-gradient(180deg, #fff5f1 0%, #f8e5de 100%); border-color: #d7b2a6; }
+    html[data-theme="light"] .mochi-card.theme-milk { background: linear-gradient(180deg, #ffffff 0%, #fff8eb 100%); border-color: #f3e3c3; }
+    html[data-theme="light"] .mochi-card.theme-caramel { background: linear-gradient(180deg, #fffaf0 0%, #ffedd1 100%); border-color: #f2c583; }
+    html[data-theme="light"] .mochi-card.theme-ube { background: linear-gradient(180deg, #fbf7ff 0%, #efe2ff 100%); border-color: #cbb0f5; }
+    html[data-theme="light"] .mochi-card.theme-pandan { background: linear-gradient(180deg, #f4fff9 0%, #dcf7e8 100%); border-color: #9ae0ba; }
+    html[data-theme="light"] .mochi-card.theme-rainbow { background: linear-gradient(135deg, #ffe6f0 0%, #fff5d6 35%, #e2f9ec 70%, #ede3ff 100%); border-color: #ffb6d5; }
+
+    .mochi-card.theme-rainbow { grid-column: span 2; }
+    @media (min-width: 720px) {
+      .mochi-card.theme-rainbow { grid-column: span 1; }
+    }
+    @media (max-width: 360px) {
+      .mochi-card.theme-rainbow { grid-column: span 1; }
+    }
 
     .best-value-ribbon {
       position: absolute; top: 12px; right: -30px; z-index: 3;
@@ -221,10 +546,10 @@
 
     .product-art-box {
       width: 100%;
-      height: 112px;
+      height: 122px;
       border-radius: 22px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 2px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.55);
+      border: 2px solid var(--border-soft);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -232,82 +557,101 @@
       position: relative;
       overflow: hidden;
     }
-    .product-art-box svg {
-      width: 96px;
-      height: 96px;
-      filter: drop-shadow(0 6px 10px rgba(74, 37, 24, 0.14));
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    html[data-theme="dark"] .product-art-box {
+      background: rgba(20, 14, 34, 0.55);
     }
-    .mochi-card:hover .product-art-box svg,
-    .drink-glass-card:hover .product-art-box svg {
-      transform: scale(1.08) rotate(-3deg);
+    .product-art-box svg {
+      width: 104px;
+      height: 104px;
+      filter: drop-shadow(0 8px 12px rgba(74, 37, 24, 0.16));
+      animation: itemFloat 3.8s ease-in-out infinite;
+    }
+    @keyframes itemFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
     }
 
-    .mochi-name { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; color: var(--choco-dark); }
-    .mochi-sub { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
-    .mochi-desc { font-size: 0.82rem; line-height: 1.38; margin-bottom: 12px; flex-grow: 1; }
+    /* Blur-up placeholder for optional real product photos */
+    .product-photo-wrap {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ffe4ee, #ede4ff);
+      position: relative;
+      overflow: hidden;
+    }
+    .product-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      filter: blur(12px);
+      transform: scale(1.06);
+      transition: filter 0.45s ease, transform 0.45s ease;
+    }
+    .product-photo-img.loaded {
+      filter: blur(0);
+      transform: scale(1);
+    }
+
+    /* Drink liquid wave & rising bubbles */
+    .drink-wave {
+      animation: waveShift 2.6s ease-in-out infinite alternate;
+    }
+    @keyframes waveShift {
+      from { transform: translateX(-4px); }
+      to { transform: translateX(4px); }
+    }
+    .drink-bubble {
+      animation: bubbleRise 2.4s ease-in infinite;
+    }
+    @keyframes bubbleRise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0.85; }
+      100% { transform: translateY(-28px) scale(1.15); opacity: 0; }
+    }
+
+    .mochi-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--choco-dark); }
+    .mochi-sub { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+    .mochi-desc { font-size: 0.84rem; line-height: 1.4; margin-bottom: 12px; flex-grow: 1; }
     .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
-    .price-tag { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--choco-dark); }
+    .price-tag { font-family: var(--font-display); font-size: 1.18rem; font-weight: 700; color: var(--choco-dark); }
 
     .btn-add {
-      font-family: var(--font-display); font-size: 0.86rem; font-weight: 600;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
       background: linear-gradient(135deg, var(--berry-pink), var(--berry-pink-dark));
-      color: #ffffff; border: none; border-radius: var(--radius-pill);
-      padding: 8px 14px; cursor: pointer;
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.2s ease;
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 10px 16px;
+      min-height: 44px;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
     }
     .btn-add:active { transform: scale(0.92); }
     .btn-add.added-pop {
-      background: linear-gradient(135deg, #2f9e66, #38b276);
-      transform: scale(1.08);
-      box-shadow: 0 4px 14px rgba(47, 158, 102, 0.4);
+      background: linear-gradient(135deg, #1e8e5a, #2fb375);
+      transform: scale(1.06);
     }
 
-    .drinks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    @media (max-width: 540px) { .drinks-grid { grid-template-columns: 1fr; } }
+    .drinks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 640px) { .drinks-grid { grid-template-columns: 1fr; } }
 
     .drink-glass-card {
-      position: relative; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(12px);
-      border-radius: 26px; border: 2px solid rgba(255, 255, 255, 0.9);
-      padding: 14px 14px 14px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: 0 10px 24px rgba(133, 88, 201, 0.14);
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .drink-glass-card:hover { transform: translateY(-3px); }
-
-    .store-footer {
-      text-align: center;
-      margin-top: 28px;
-      padding: 18px 12px;
-      background: rgba(255, 255, 255, 0.78);
-      border-radius: 24px;
+      position: relative;
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
       border: 2px solid var(--border-soft);
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      font-weight: 700;
+      padding: 16px 14px 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px var(--cloud-shadow);
     }
 
-    .floating-cart-btn {
-      position: fixed; bottom: 20px; right: 18px; z-index: 40;
-      background: linear-gradient(135deg, #ff6fa5, #ff96be); color: #ffffff;
-      border: 3px solid #ffffff; border-radius: 26px; padding: 12px 18px;
-      display: flex; align-items: center; gap: 10px;
-      font-family: var(--font-display); font-size: 1rem; font-weight: 700;
-      box-shadow: 0 10px 26px rgba(230, 76, 134, 0.42); cursor: pointer;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    @keyframes cartJellyBounce {
-      0% { transform: scale(1); }
-      28% { transform: scale(1.22, 0.86) rotate(-4deg); }
-      55% { transform: scale(0.92, 1.14) rotate(3deg); }
-      78% { transform: scale(1.06, 0.96); }
-      100% { transform: scale(1); }
-    }
-    .cart-bounce {
-      animation: cartJellyBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
+    /* FLY TO CART & SPLASH PARTICLES */
     .fly-mochi-particle {
       position: fixed;
       z-index: 9999;
@@ -315,137 +659,481 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: #ffffff;
-      border: 2.5px solid #ff6fa5;
+      background: var(--surface-solid);
+      border: 2.5px solid var(--berry-pink);
       box-shadow: 0 8px 20px rgba(230, 76, 134, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.45rem;
-      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.62s ease;
+      font-size: 1.4rem;
+      will-change: transform, opacity;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+    .splash-drop {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      animation: splashBurst 0.55s ease-out forwards;
+    }
+    @keyframes splashBurst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
     }
 
-    .cart-badge { background: var(--choco-dark); color: #fff; font-size: 0.82rem; min-width: 24px; height: 24px; padding: 0 6px; border-radius: var(--radius-pill); display: inline-flex; align-items: center; justify-content: center; }
+    @keyframes cartJellyBounce {
+      0% { transform: scale(1); }
+      28% { transform: scale(1.22, 0.86) rotate(-5deg); }
+      55% { transform: scale(0.92, 1.14) rotate(4deg); }
+      78% { transform: scale(1.06, 0.96); }
+      100% { transform: scale(1); }
+    }
+    .cart-bounce { animation: cartJellyBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
 
-    .backdrop { position: fixed; inset: 0; background: rgba(67, 40, 56, 0.45); backdrop-filter: blur(4px); z-index: 50; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+    @keyframes badgePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.45); }
+      100% { transform: scale(1); }
+    }
+    .badge-pop { animation: badgePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    .cart-badge {
+      background: #4a2518;
+      color: #fff;
+      font-size: 0.8rem;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* MOBILE BOTTOM NAVIGATION BAR */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 44;
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 2px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -6px 22px var(--cloud-shadow);
+    }
+    @media (min-width: 768px) {
+      .mobile-bottom-nav { display: none; }
+    }
+    .bottom-nav-item {
+      min-height: 48px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border-radius: 16px;
+      cursor: pointer;
+      position: relative;
+    }
+    .bottom-nav-item.active {
+      color: var(--berry-pink-dark);
+      background: rgba(255, 93, 158, 0.12);
+    }
+    .bottom-cart-pill {
+      position: absolute;
+      top: 4px;
+      right: 22%;
+      background: var(--berry-pink);
+      color: #fff;
+      font-size: 0.68rem;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* DRAWER & MODALS */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 18, 42, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
     .backdrop.open { opacity: 1; pointer-events: auto; }
 
     .cart-drawer {
-      position: fixed; left: 0; right: 0; bottom: 0; max-width: 620px; margin: 0 auto; max-height: 88vh;
-      background: #fff9fc; border-radius: 32px 32px 0 0; border-top: 8px solid #ff87b7;
-      z-index: 60; transform: translateY(105%); transition: transform 0.35s ease;
-      display: flex; flex-direction: column;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      max-width: 620px;
+      margin: 0 auto;
+      max-height: 88vh;
+      background: var(--surface-solid);
+      border-radius: 32px 32px 0 0;
+      border-top: 8px solid var(--berry-pink);
+      z-index: 60;
+      transform: translateY(105%);
+      transition: transform 0.45s cubic-bezier(0.34, 1.38, 0.64, 1);
+      display: flex;
+      flex-direction: column;
     }
     .cart-drawer.open { transform: translateY(0); }
-    .drawer-header { padding: 18px 20px 12px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px dashed #ffd6e6; }
+
+    .drawer-header { padding: 18px 20px 12px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px dashed var(--border-soft); }
     .drawer-title { font-family: var(--font-display); font-size: 1.3rem; color: var(--choco-dark); }
-    .btn-close-circle { width: 34px; height: 34px; border-radius: 50%; border: none; background: #ffe4ee; color: var(--choco-dark); font-size: 1.2rem; font-weight: 700; cursor: pointer; }
+    .btn-close-circle { width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--surface-soft); color: var(--choco-dark); font-size: 1.3rem; font-weight: 700; cursor: pointer; }
     .drawer-body { padding: 14px 20px; overflow-y: auto; flex-grow: 1; }
-    .cart-item-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #ffffff; padding: 12px 14px; border-radius: 18px; margin-bottom: 10px; border: 1.5px solid #ffe0ec; }
+
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-soft);
+      padding: 12px 14px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      border: 1.5px solid var(--border-soft);
+    }
     .qty-controls { display: flex; align-items: center; gap: 8px; }
-    .qty-btn { width: 30px; height: 30px; border-radius: 50%; border: none; background: #ffe4ee; color: var(--choco-dark); font-family: var(--font-display); font-weight: 700; cursor: pointer; }
-    .drawer-footer { padding: 14px 20px 22px; background: #ffffff; border-top: 2px dashed #ffd6e6; }
+    .qty-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-solid);
+      color: var(--choco-dark);
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 8px var(--cloud-shadow);
+    }
+    .qty-num-pop { display: inline-block; min-width: 20px; text-align: center; animation: badgePop 0.25s ease; }
+
+    .drawer-footer { padding: 14px 20px 22px; background: var(--surface-solid); border-top: 2px dashed var(--border-soft); }
     .cart-total-row { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 12px; }
 
     .btn-primary {
-      width: 100%; font-family: var(--font-display); font-size: 1.02rem; font-weight: 700;
+      width: 100%;
+      min-height: 48px;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
       background: linear-gradient(135deg, var(--berry-pink), var(--berry-pink-dark));
-      color: #ffffff; border: none; border-radius: var(--radius-pill); padding: 13px 18px;
-      cursor: pointer; box-shadow: 0 8px 20px rgba(230, 76, 134, 0.34);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 13px 18px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(230, 76, 134, 0.34);
     }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-secondary {
-      width: 100%; font-family: var(--font-display); font-size: 0.94rem; font-weight: 600;
-      background: #f5ebf2; color: var(--text-main); border: none; border-radius: var(--radius-pill);
-      padding: 11px 16px; cursor: pointer;
+      width: 100%;
+      min-height: 46px;
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 600;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 11px 16px;
+      cursor: pointer;
     }
     .btn-google {
-      width: 100%; font-family: var(--font-display); font-size: 0.96rem; font-weight: 700;
-      background: #ffffff; color: #2d3748; border: 2px solid #e2e8f0; border-radius: var(--radius-pill);
-      padding: 11px 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%;
+      min-height: 46px;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      background: var(--surface-solid);
+      color: var(--text-main);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 11px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .modal-box {
-      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -48%) scale(0.94);
-      width: calc(100% - 32px); max-width: 440px; max-height: 90vh; overflow-y: auto;
-      background: #ffffff; border-radius: 30px; padding: 22px 20px; z-index: 70;
-      box-shadow: 0 20px 50px rgba(67, 40, 56, 0.28); border: 3px solid #ffd6e6;
-      opacity: 0; pointer-events: none; transition: all 0.25s ease;
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -46%) scale(0.92);
+      width: calc(100% - 32px);
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface-solid);
+      border-radius: 30px;
+      padding: 22px 20px;
+      z-index: 70;
+      box-shadow: 0 20px 50px rgba(34, 18, 42, 0.35);
+      border: 3px solid var(--border-soft);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .modal-box.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
 
     .panel-card {
-      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
-      border-radius: 28px; padding: 20px 18px; border: 2px solid #ffffff;
-      box-shadow: 0 12px 30px var(--cloud-shadow); margin-top: 14px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 20px 18px;
+      border: 2px solid var(--border-soft);
+      box-shadow: 0 12px 30px var(--cloud-shadow);
+      margin-top: 16px;
     }
 
     .form-group { margin-bottom: 13px; }
     .form-label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 5px; color: var(--choco-dark); }
     .form-input, .form-select, .form-textarea {
-      width: 100%; font-family: var(--font-body); font-size: 0.98rem; font-weight: 600;
-      color: var(--text-main); background: #fff9fc; border: 2px solid #f4cfe0;
-      border-radius: 16px; padding: 11px 14px; outline: none;
+      width: 100%;
+      min-height: 46px;
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 11px 14px;
+      outline: none;
     }
     .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--berry-pink); }
 
     .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .choice-pill {
-      border: 2px solid #f4cfe0; background: #fff9fc; border-radius: 18px;
-      padding: 11px 10px; text-align: center; font-family: var(--font-display);
-      font-size: 0.92rem; cursor: pointer;
+      min-height: 46px;
+      border: 2px solid var(--border-soft);
+      background: var(--surface-soft);
+      border-radius: 18px;
+      padding: 11px 10px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .choice-pill.active { border-color: var(--berry-pink); background: #ffe6f0; color: var(--berry-pink-dark); }
+    .choice-pill.active { border-color: var(--berry-pink); background: rgba(255, 93, 158, 0.16); color: var(--berry-pink-dark); }
 
     .eta-pill-box {
-      background: #f0fff7; border: 2px solid #9ae6b4; color: #22543d;
-      border-radius: 16px; padding: 10px 14px; font-family: var(--font-display);
-      font-size: 0.92rem; margin-bottom: 13px; display: flex; align-items: center; gap: 8px;
+      background: rgba(30, 142, 90, 0.12);
+      border: 2px solid var(--success);
+      color: var(--success);
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      margin-bottom: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .first-order-banner {
-      background: linear-gradient(135deg, #e6fffa, #ebf8ff); border: 2px solid #81e6d9;
-      color: #234e52; border-radius: 16px; padding: 10px 14px; font-family: var(--font-display);
-      font-size: 0.9rem; margin-bottom: 13px;
+      background: rgba(30, 142, 90, 0.12);
+      border: 2px solid var(--success);
+      color: var(--success);
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      margin-bottom: 13px;
     }
 
-    .info-callout { background: #f5efff; border: 2px solid #d7c4ff; border-radius: 18px; padding: 14px; margin-bottom: 14px; font-size: 0.88rem; }
-    .gcash-box { background: #eef6ff; border: 2px solid #90cdf4; border-radius: 20px; padding: 14px; margin-bottom: 14px; }
+    .info-callout { background: var(--surface-soft); border: 2px solid var(--border-soft); border-radius: 18px; padding: 14px; margin-bottom: 14px; font-size: 0.88rem; }
+    .gcash-box { background: rgba(49, 130, 206, 0.1); border: 2px solid #63b3ed; border-radius: 20px; padding: 14px; margin-bottom: 14px; }
     .gcash-qr-card { background: #ffffff; border-radius: 16px; padding: 12px; margin: 10px 0; text-align: center; border: 1.5px solid #bee3f8; }
-    .gcash-number-row { display: flex; align-items: center; justify-content: space-between; background: #ffffff; padding: 10px 12px; border-radius: 12px; margin: 8px 0; font-family: var(--font-display); font-size: 1.05rem; color: #1a365d; }
-    .btn-mini-copy { background: #3182ce; color: #fff; border: none; border-radius: var(--radius-pill); padding: 5px 12px; font-family: var(--font-display); font-size: 0.8rem; cursor: pointer; }
+    .gcash-number-row { display: flex; align-items: center; justify-content: space-between; background: var(--surface-solid); padding: 10px 12px; border-radius: 12px; margin: 8px 0; font-family: var(--font-display); font-size: 1.05rem; color: var(--text-main); }
+    .btn-mini-copy { min-height: 36px; background: #2b6cb0; color: #fff; border: none; border-radius: var(--radius-pill); padding: 6px 14px; font-family: var(--font-display); font-size: 0.82rem; cursor: pointer; }
     .checkbox-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
-    .checkbox-row input { width: 20px; height: 20px; accent-color: var(--berry-pink); margin-top: 2px; }
+    .checkbox-row input { width: 22px; height: 22px; accent-color: var(--berry-pink); margin-top: 2px; }
 
-    .summary-box { background: #fff8fb; border: 2px dashed #f5c2d7; border-radius: 20px; padding: 14px; margin: 14px 0; }
+    .summary-box { background: var(--surface-soft); border: 2px dashed var(--border-soft); border-radius: 20px; padding: 14px; margin: 14px 0; }
     .summary-line { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; }
-    .summary-line.grand { font-family: var(--font-display); font-size: 1.18rem; color: var(--choco-dark); border-top: 1.5px solid #f5c2d7; padding-top: 8px; margin-top: 8px; margin-bottom: 0; }
+    .summary-line.grand { font-family: var(--font-display); font-size: 1.18rem; color: var(--choco-dark); border-top: 1.5px solid var(--border-soft); padding-top: 8px; margin-top: 8px; margin-bottom: 0; }
 
-    .error-banner { background: #fff5f5; border: 2px solid #feb2b2; color: var(--danger); border-radius: 14px; padding: 10px 14px; font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; }
-    .success-banner { background: #f0fff4; border: 2px solid #9ae6b4; color: #22543d; border-radius: 14px; padding: 10px 14px; font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; }
+    .error-banner { background: rgba(217, 48, 37, 0.12); border: 2px solid var(--danger); color: var(--danger); border-radius: 14px; padding: 10px 14px; font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; }
+    .success-banner { background: rgba(30, 142, 90, 0.12); border: 2px solid var(--success); color: var(--success); border-radius: 14px; padding: 10px 14px; font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; }
+
+    /* SKELETON LOADERS */
+    .skeleton-card {
+      height: 112px;
+      border-radius: 20px;
+      background: linear-gradient(90deg, var(--surface-soft) 25%, var(--border-soft) 50%, var(--surface-soft) 75%);
+      background-size: 200% 100%;
+      animation: skeletonWave 1.4s infinite;
+      margin-bottom: 12px;
+    }
+    @keyframes skeletonWave {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
 
     .my-order-card {
-      background: #ffffff; border: 2px solid #ffd6e6; border-radius: 20px; padding: 14px; margin-bottom: 12px;
+      background: var(--surface-solid);
+      border: 2px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    /* ANIMATED ROLLING MOCHI TRACKER BAR */
+    .tracker-progress-wrap {
+      position: relative;
+      height: 12px;
+      background: var(--surface-soft);
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-soft);
+      margin: 26px 8px 18px;
+    }
+    .tracker-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--berry-pink), var(--ube-purple));
+      border-radius: var(--radius-pill);
+      width: 0%;
+      transition: width 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .tracker-rolling-mochi {
+      position: absolute;
+      top: -18px;
+      left: 0%;
+      width: 38px;
+      height: 38px;
+      transform: translateX(-50%);
+      transition: left 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 4px 8px var(--cloud-shadow));
     }
 
     .tracker-steps { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
-    .tracker-step { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 18px; background: #f8f3fa; opacity: 0.55; }
-    .tracker-step.done { opacity: 1; background: #f0fff7; border: 2px solid #9ae6b4; }
-    .tracker-step.current { opacity: 1; background: #fff0f7; border: 2px solid var(--berry-pink); }
-    .step-dot { width: 30px; height: 30px; border-radius: 50%; background: #e2d6e8; color: #fff; font-family: var(--font-display); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .tracker-step { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 18px; background: var(--surface-soft); opacity: 0.58; }
+    .tracker-step.done { opacity: 1; border: 2px solid var(--success); }
+    .tracker-step.current { opacity: 1; border: 2px solid var(--berry-pink); }
+    .step-dot { width: 30px; height: 30px; border-radius: 50%; background: var(--text-muted); color: #fff; font-family: var(--font-display); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .tracker-step.done .step-dot { background: var(--success); }
     .tracker-step.current .step-dot { background: var(--berry-pink); }
 
+    .store-footer {
+      text-align: center;
+      margin-top: 32px;
+      padding: 20px 14px;
+      background: var(--surface-glass);
+      border-radius: 26px;
+      border: 2px solid var(--border-soft);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* CONFETTI CANVAS */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+    }
+
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
     .hidden { display: none !important; }
+
+    /* RESPECT REDUCED MOTION */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item { opacity: 1 !important; transform: none !important; }
+    }
   </style>
 </head>
 <body>
-  <div class="sky-backdrop" aria-hidden="true">
-    <div class="cloud cloud-1"></div>
-    <div class="cloud cloud-2"></div>
+  <!-- LOADING SCREEN -->
+  <div id="appLoader" role="status" aria-label="Loading MOCHI">
+    <div class="loader-mascot" id="loaderMascotMount"></div>
+    <div class="loader-text">Squishing fresh mochi clouds... ✨</div>
   </div>
 
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- PARALLAX SKY & SPARKLES -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="color-blob blob-a"></div>
+    <div class="color-blob blob-b"></div>
+    <div class="color-blob blob-c"></div>
+    <div class="cloud cloud-slow"></div>
+    <div class="cloud cloud-med"></div>
+    <div class="cloud cloud-fast"></div>
+    <span class="sparkle" style="top:18%; left:14%;">✨</span>
+    <span class="sparkle" style="top:28%; right:18%; animation-delay:-1.3s;">⭐</span>
+    <span class="sparkle" style="top:58%; left:8%; animation-delay:-2.5s;">✨</span>
+    <span class="sparkle" style="top:74%; right:12%; animation-delay:-0.8s;">💫</span>
+  </div>
+
+  <!-- STICKY FROSTED BRAND HEADER -->
+  <header class="sticky-header" id="stickyHeader">
+    <div class="header-inner">
+      <button type="button" class="brand-lockup squish-target" id="brandHomeBtn" aria-label="MOCHI Home">
+        <span id="headerLogoMount" aria-hidden="true"></span>
+        <span class="brand-wordmark" id="headerBrandName">MOCHI</span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <button class="nav-pill-btn active" data-nav="menu" type="button">🍡 Menu</button>
+        <button class="nav-pill-btn" data-nav="myOrders" type="button">📦 My Orders</button>
+        <button class="nav-pill-btn" data-nav="track" type="button">📍 Track Order</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-pill-btn squish-target" id="themeToggleBtn" aria-label="Toggle Light and Midnight Dessert Theme" title="Switch Theme">
+          🌙
+        </button>
+        <button type="button" class="icon-pill-btn squish-target" id="accountHeaderBtn" aria-label="Account">
+          👤 <span id="accountHeaderLabel">Log In</span>
+        </button>
+        <button type="button" class="icon-pill-btn header-logout-btn squish-target hidden" id="headerLogoutBtn" aria-label="Log Out">
+          🚪 Log Out
+        </button>
+        <button type="button" class="icon-pill-btn header-cart-btn squish-target" id="headerCartBtn" aria-label="Open Cart">
+          🎁 <span class="cart-badge" id="headerCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- WAVY CHOCOLATE DRIP DIVIDER -->
   <div class="choco-drip-wrap" aria-hidden="true">
     <svg class="choco-drip-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
       <path fill="#4A2518" d="M0,0 L1440,0 L1440,42 C1410,42 1395,92 1365,92 C1335,92 1325,38 1285,38 C1245,38 1230,108 1190,108 C1150,108 1140,44 1090,44 C1040,44 1025,84 985,84 C945,84 930,36 880,36 C830,36 815,112 770,112 C725,112 710,42 660,42 C610,42 595,88 555,88 C515,88 500,34 450,34 C400,34 385,104 340,104 C295,104 280,40 230,40 C180,40 165,94 125,94 C85,94 70,38 30,38 C12,38 0,52 0,52 Z"/>
@@ -453,47 +1141,58 @@
   </div>
 
   <div class="container">
-    <header class="hero">
-      <div class="top-bar-row">
-        <div class="top-nav-pills" role="tablist">
-          <button class="nav-pill-btn active" id="tabMenuBtn" type="button">🍡 Menu</button>
-          <button class="nav-pill-btn" id="tabMyOrdersBtn" type="button">📦 My Orders</button>
-          <button class="nav-pill-btn" id="tabTrackBtn" type="button">📍 Track Order</button>
-        </div>
-
-        <div class="user-actions-group">
-          <button type="button" class="account-chip" id="accountHeaderBtn">
-            👤 <span id="accountHeaderLabel">Log In</span>
-          </button>
-          <button type="button" class="header-logout-btn hidden" id="headerLogoutBtn" title="Log Out">
-            🚪 Log Out
-          </button>
-        </div>
-      </div>
-
-      <div class="brand-logo-badge">
-        <span style="font-size:1.85rem;">🍡</span>
-        <h1 class="brand-title">MOCHI BITES</h1>
-      </div>
-      <p class="brand-subtitle">Handcrafted Cloud-Soft Treats &amp; Refreshing Coolers ✨</p>
-
-      <div class="promo-cloud-banner">
-        ☁️ ✨ Free shipping on your first delivery order!
-      </div>
-    </header>
-
-    <!-- MENU & CHECKOUT VIEW -->
+    <!-- MENU & HERO VIEW -->
     <main id="menuView">
+      <section class="hero-section reveal-item" aria-labelledby="heroHeading">
+        <div>
+          <div class="promo-ribbon">
+            ☁️ ✨ Free shipping on your first delivery order!
+          </div>
+          <h1 class="hero-headline" id="heroHeading">
+            Cloud-Soft Mochi &amp; Dreamy Coolers ✨
+          </h1>
+          <p class="hero-tagline">
+            Handcrafted chewy pillows bursting with rich fillings, paired with ice-cold fruit coolers—squished with love daily!
+          </p>
+          <div class="hero-cta-row">
+            <a href="#foodsHeading" class="btn-primary squish-target" style="width:auto; padding:14px 28px; text-decoration:none; display:inline-flex; align-items:center; gap:8px;">
+              🍡 Order Now
+            </a>
+            <button type="button" class="btn-secondary squish-target" id="heroTrackShortcut" style="width:auto; padding:14px 22px;">
+              📍 Track Order
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-orbit-stage" aria-hidden="true">
+          <div class="hero-center-mochi" id="heroMascotMount"></div>
+          <div class="orbit-mochi orbit-1" id="orbit1"></div>
+          <div class="orbit-mochi orbit-2" id="orbit2"></div>
+          <div class="orbit-mochi orbit-3" id="orbit3"></div>
+          <div class="orbit-mochi orbit-4" id="orbit4"></div>
+          <div class="orbit-mochi orbit-5" id="orbit5"></div>
+        </div>
+      </section>
+
+      <!-- SCALLOPED CLOUD DIVIDER -->
+      <svg class="cloud-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="var(--surface-solid)" fill-opacity="0.72" d="M0,40 Q50,0 100,40 Q150,0 200,40 Q250,0 300,40 Q350,0 400,40 Q450,0 500,40 Q550,0 600,40 Q650,0 700,40 Q750,0 800,40 Q850,0 900,40 Q950,0 1000,40 Q1050,0 1100,40 Q1150,0 1200,40 Z"/>
+      </svg>
+
       <section aria-labelledby="foodsHeading">
-        <div class="section-header">
+        <div class="section-header reveal-item">
           <h2 class="section-title" id="foodsHeading">🍡 Puffy Mochi Bites</h2>
-          <span class="section-tag">Freshly Made</span>
+          <span class="section-tag">Freshly Squished</span>
         </div>
         <div class="products-grid" id="foodsGrid"></div>
       </section>
 
+      <svg class="cloud-divider" style="margin-top:26px;" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="var(--surface-solid)" fill-opacity="0.72" d="M0,40 Q50,0 100,40 Q150,0 200,40 Q250,0 300,40 Q350,0 400,40 Q450,0 500,40 Q550,0 600,40 Q650,0 700,40 Q750,0 800,40 Q850,0 900,40 Q950,0 1000,40 Q1050,0 1100,40 Q1150,0 1200,40 Z"/>
+      </svg>
+
       <section aria-labelledby="drinksHeading">
-        <div class="section-header">
+        <div class="section-header reveal-item">
           <h2 class="section-title" id="drinksHeading">🥤 Cloud Coolers</h2>
           <span class="section-tag">₱25 Each</span>
         </div>
@@ -504,10 +1203,10 @@
       <section id="checkoutSection" class="panel-card hidden" aria-labelledby="checkoutHeading">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <h2 class="section-title" id="checkoutHeading">🎀 Complete Your Order</h2>
-          <button type="button" class="btn-mini-copy" style="background:#ffe4ee; color:#4a2518;" id="backToMenuBtn">← Edit Cart</button>
+          <button type="button" class="btn-mini-copy squish-target" style="background:var(--surface-soft); color:var(--choco-dark); border:1.5px solid var(--border-soft);" id="backToMenuBtn">← Edit Cart</button>
         </div>
 
-        <div id="checkoutError" class="error-banner hidden"></div>
+        <div id="checkoutError" class="error-banner hidden" role="alert"></div>
 
         <form id="checkoutForm" novalidate>
           <div class="form-group">
@@ -523,8 +1222,8 @@
           <div class="form-group">
             <label class="form-label">Fulfillment Method *</label>
             <div class="choice-grid">
-              <div class="choice-pill active" data-fulfillment="delivery" id="optDelivery">🛵 Delivery</div>
-              <div class="choice-pill" data-fulfillment="pickup" id="optPickup">🏫 Pickup (Free)</div>
+              <div class="choice-pill active squish-target" role="button" tabindex="0" data-fulfillment="delivery" id="optDelivery">🛵 Delivery</div>
+              <div class="choice-pill squish-target" role="button" tabindex="0" data-fulfillment="pickup" id="optPickup">🏫 Pickup (Free)</div>
             </div>
           </div>
 
@@ -532,7 +1231,6 @@
             🎉 <span><strong>Free shipping on your first order!</strong> Delivery fee waived!</span>
           </div>
 
-          <!-- EXACT DELIVERY LOCATION FIELDS -->
           <div id="deliveryFieldsWrap">
             <div class="form-group">
               <label class="form-label" for="deliveryZoneSelect">City / Municipality *</label>
@@ -565,46 +1263,43 @@
             </div>
           </div>
 
-          <!-- PICKUP DETAILS -->
           <div class="info-callout hidden" id="pickupLocationCard">
             <div style="font-family:var(--font-display); font-size:1rem; color:var(--choco-dark); margin-bottom:4px;">
               📍 Campus Pickup (Always Free!)
             </div>
             <p style="font-weight:700; margin-bottom:4px;">Cebu Technological University – Danao Campus, Danao City, Cebu</p>
             <p style="margin-bottom:10px; color:var(--ube-purple); font-weight:700;">Meeting Spot: CTU DANAO CAMPUS 12:30PM - 4:00PM</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=Cebu+Technological+University+Danao+Campus+Danao+City+Cebu" target="_blank" rel="noopener noreferrer" class="btn-mini-copy" style="display:inline-block; text-decoration:none; background:var(--ube-purple); padding:7px 14px;">
+            <a href="https://www.google.com/maps/search/?api=1&query=Cebu+Technological+University+Danao+Campus+Danao+City+Cebu" target="_blank" rel="noopener noreferrer" class="btn-mini-copy" style="display:inline-flex; align-items:center; text-decoration:none; background:var(--ube-purple); padding:8px 16px;">
               🗺️ Open in Google Maps
             </a>
           </div>
 
-          <!-- PAYMENT METHOD -->
           <div class="form-group">
             <label class="form-label">Payment Method *</label>
             <div class="choice-grid">
-              <div class="choice-pill active" data-payment="cod" id="optCod">💵 Cash on Delivery</div>
-              <div class="choice-pill" data-payment="gcash" id="optGcash">📱 GCash</div>
+              <div class="choice-pill active squish-target" role="button" tabindex="0" data-payment="cod" id="optCod">💵 Cash on Delivery</div>
+              <div class="choice-pill squish-target" role="button" tabindex="0" data-payment="gcash" id="optGcash">📱 GCash</div>
             </div>
           </div>
 
-          <!-- MANUAL GCASH BOX -->
           <div class="gcash-box hidden" id="gcashManualBox">
-            <div style="font-family:var(--font-display); font-size:1rem; color:#1a365d;">
-              💙 Send Manual GCash Payment to MOCHI BITES
+            <div style="font-family:var(--font-display); font-size:1rem;">
+              💙 Send Manual GCash Payment to <span class="brand-text-ref">MOCHI</span>
             </div>
             <p style="font-size:0.85rem; margin-top:4px;">
               Scan the QR code or send the exact total of <strong id="gcashExactAmount">₱0.00</strong> to:
             </p>
 
             <div class="gcash-qr-card" id="gcashQrWrap">
-              <img src="./gcash-qr.png" alt="MOCHI BITES GCash QR Code" onerror="document.getElementById('gcashQrWrap').style.display='none'" style="width:200px; max-width:100%; height:auto; border-radius:12px; display:block; margin:0 auto 8px;" />
-              <a href="./gcash-qr.png" download="MOCHI-BITES-GCash-QR.png" class="btn-mini-copy" style="display:inline-block; text-decoration:none; background:#007dfe;">
+              <img src="./gcash-qr.png" alt="MOCHI GCash QR Code" loading="lazy" onerror="document.getElementById('gcashQrWrap').style.display='none'" style="width:200px; max-width:100%; height:auto; border-radius:12px; display:block; margin:0 auto 8px;" />
+              <a href="./gcash-qr.png" download="MOCHI-GCash-QR.png" class="btn-mini-copy" style="display:inline-flex; align-items:center; text-decoration:none; background:#007dfe;">
                 ⬇️ Save QR Code
               </a>
             </div>
 
             <div class="gcash-number-row">
               <span>09977759735</span>
-              <button type="button" class="btn-mini-copy" id="copyGcashBtn">Copy #</button>
+              <button type="button" class="btn-mini-copy squish-target" id="copyGcashBtn">Copy #</button>
             </div>
 
             <div class="form-group" style="margin-top:10px;">
@@ -623,20 +1318,19 @@
             </label>
           </div>
 
-          <!-- PAYMONGO GATEWAY BOX -->
           <div class="gcash-box hidden" id="gcashGatewayBox">
-            <div style="font-family:var(--font-display); font-size:1rem; color:#1a365d;">
+            <div style="font-family:var(--font-display); font-size:1rem;">
               ⚡ Automatic GCash Checkout (PayMongo)
             </div>
             <p style="font-size:0.86rem; margin-top:6px; line-height:1.45;">
-              Tapping <strong>Pay with GCash</strong> below will securely open GCash so you can approve <strong id="gatewayExactAmount">₱0.00</strong> for MOCHI BITES and automatically return here once paid.
+              Tapping <strong>Pay with GCash</strong> below will securely open GCash so you can approve <strong id="gatewayExactAmount">₱0.00</strong> and automatically return here once paid.
             </p>
           </div>
 
           <div class="summary-box" id="checkoutSummaryBox"></div>
 
-          <button type="submit" class="btn-primary" id="placeOrderBtn">
-            ✨ Place MOCHI BITES Order
+          <button type="submit" class="btn-primary squish-target" id="placeOrderBtn">
+            ✨ Place MOCHI Order
           </button>
         </form>
       </section>
@@ -655,10 +1349,10 @@
     <section id="trackView" class="panel-card hidden" aria-labelledby="trackHeading">
       <h2 class="section-title" id="trackHeading">📍 Live Order Tracker</h2>
       <p style="font-size:0.88rem; color:var(--text-muted); font-weight:600; margin:4px 0 14px;">
-        Enter your MOCHI BITES Order Number and Phone Number to check live status, estimated delivery time, or cancellation updates.
+        Your mochi are being squished with love! Enter your Order Number and Phone Number to watch your mochi roll along.
       </p>
 
-      <div id="trackError" class="error-banner hidden"></div>
+      <div id="trackError" class="error-banner hidden" role="alert"></div>
 
       <form id="trackForm" novalidate>
         <div class="form-group">
@@ -669,10 +1363,10 @@
           <label class="form-label" for="trackPhone">Phone Number</label>
           <input class="form-input" type="tel" id="trackPhone" inputmode="numeric" maxlength="13" placeholder="09XXXXXXXXX" required />
         </div>
-        <button type="submit" class="btn-primary">🔍 Check Live Status</button>
+        <button type="submit" class="btn-primary squish-target">🔍 Check Live Status</button>
       </form>
 
-      <div id="trackResultCard" class="hidden" style="margin-top:18px; border-top:2px dashed #ffd6e6; padding-top:16px;">
+      <div id="trackResultCard" class="hidden" style="margin-top:18px; border-top:2px dashed var(--border-soft); padding-top:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <div>
             <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">ORDER NUMBER</span>
@@ -685,31 +1379,55 @@
 
         <div id="trackedCancelledAlert" class="error-banner hidden" style="margin-top:12px;"></div>
 
+        <!-- ANIMATED ROLLING MOCHI PROGRESS BAR -->
+        <div class="tracker-progress-wrap" id="trackerProgressBar">
+          <div class="tracker-progress-fill" id="trackerProgressFill"></div>
+          <div class="tracker-rolling-mochi" id="trackerRollingMochi"></div>
+        </div>
+
         <div class="tracker-steps" id="trackerStepsList"></div>
         <div class="summary-box" id="trackedOrderSummary"></div>
       </div>
     </section>
 
     <footer class="store-footer">
-      <div>🍡 <strong>MOCHI BITES</strong> — Cebu Technological University – Danao Campus &amp; Nearby Areas</div>
-      <div style="margin-top:4px; font-size:0.78rem;">© 2026 MOCHI BITES. Freshly handcrafted daily.</div>
+      <div style="display:inline-flex; align-items:center; gap:8px;">
+        <span id="footerLogoMount" aria-hidden="true"></span>
+        <strong style="font-family:var(--font-display); font-size:1.1rem; color:var(--choco-dark);" class="brand-text-ref">MOCHI</strong>
+      </div>
+      <div>Cebu Technological University – Danao Campus &amp; Nearby Areas</div>
+      <div style="font-size:0.78rem;">© 2026 <span class="brand-text-ref">MOCHI</span>. Squished with love daily.</div>
     </footer>
   </div>
 
-  <!-- FLOATING CART BUTTON -->
-  <button type="button" class="floating-cart-btn" id="floatingCartBtn" aria-label="Open Cart">
-    <span>🎁 Cart</span>
-    <span class="cart-badge" id="floatingCartCount">0</span>
-    <span id="floatingCartTotal">₱0</span>
-  </button>
+  <!-- MOBILE BOTTOM NAVIGATION BAR -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="bottom-nav-item active" data-nav="menu">
+      <span style="font-size:1.25rem;">🍡</span>
+      <span>Menu</span>
+    </button>
+    <button type="button" class="bottom-nav-item" id="mobileBottomCartBtn">
+      <span style="font-size:1.25rem;">🎁</span>
+      <span class="bottom-cart-pill" id="mobileCartCount">0</span>
+      <span>Cart</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-nav="myOrders">
+      <span style="font-size:1.25rem;">📦</span>
+      <span>Orders</span>
+    </button>
+    <button type="button" class="bottom-nav-item" id="mobileBottomAccountBtn">
+      <span style="font-size:1.25rem;">👤</span>
+      <span id="mobileAccountLabel">Account</span>
+    </button>
+  </nav>
 
   <div class="backdrop" id="globalBackdrop"></div>
 
   <!-- CART DRAWER -->
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
     <div class="drawer-header">
-      <h2 class="drawer-title">Your MOCHI BITES Cart</h2>
-      <button type="button" class="btn-close-circle" id="closeCartBtn" aria-label="Close Cart">×</button>
+      <h2 class="drawer-title">Your <span class="brand-text-ref">MOCHI</span> Cart</h2>
+      <button type="button" class="btn-close-circle squish-target" id="closeCartBtn" aria-label="Close Cart">×</button>
     </div>
     <div class="drawer-body" id="cartItemsContainer"></div>
     <div class="drawer-footer">
@@ -717,7 +1435,7 @@
         <span>Items Subtotal</span>
         <span id="drawerSubtotal">₱0.00</span>
       </div>
-      <button type="button" class="btn-primary" id="drawerCheckoutBtn">Checkout →</button>
+      <button type="button" class="btn-primary squish-target" id="drawerCheckoutBtn">Checkout →</button>
     </div>
   </aside>
 
@@ -725,20 +1443,20 @@
   <div class="modal-box" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h3 id="authModalTitle" style="font-family:var(--font-display); font-size:1.35rem; color:var(--choco-dark);">
-        🎀 Log In to MOCHI BITES
+        🎀 Log In to <span class="brand-text-ref">MOCHI</span>
       </h3>
-      <button type="button" class="btn-close-circle" id="closeAuthModalBtn">×</button>
+      <button type="button" class="btn-close-circle squish-target" id="closeAuthModalBtn" aria-label="Close Modal">×</button>
     </div>
     <p style="font-size:0.85rem; color:var(--text-muted); font-weight:600; margin-bottom:12px;">
       Sign in to place orders, track your deliveries in My Orders, and save your address for faster checkout.
     </p>
 
-    <div id="authErrorBox" class="error-banner hidden"></div>
-    <div id="authSuccessBox" class="success-banner hidden"></div>
+    <div id="authErrorBox" class="error-banner hidden" role="alert"></div>
+    <div id="authSuccessBox" class="success-banner hidden" role="status"></div>
 
     <div class="auth-tabs">
-      <button type="button" class="choice-pill active" id="authMethodEmailTab">✉️ Email</button>
-      <button type="button" class="choice-pill" id="authMethodPhoneTab">📱 Mobile OTP</button>
+      <button type="button" class="choice-pill active squish-target" id="authMethodEmailTab">✉️ Email</button>
+      <button type="button" class="choice-pill squish-target" id="authMethodPhoneTab">📱 Mobile OTP</button>
     </div>
 
     <form id="emailAuthForm">
@@ -751,8 +1469,8 @@
         <input class="form-input" type="password" id="authPasswordInput" minlength="6" placeholder="At least 6 characters" required />
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
-        <button type="submit" class="btn-primary" data-auth-mode="login">Log In</button>
-        <button type="button" class="btn-secondary" id="emailSignUpBtn">Sign Up</button>
+        <button type="submit" class="btn-primary squish-target">Log In</button>
+        <button type="button" class="btn-secondary squish-target" id="emailSignUpBtn">Sign Up</button>
       </div>
     </form>
 
@@ -765,85 +1483,217 @@
         <label class="form-label" for="authOtpInput">6-Digit SMS OTP Code</label>
         <input class="form-input" type="text" id="authOtpInput" inputmode="numeric" maxlength="6" placeholder="123456" />
       </div>
-      <button type="button" class="btn-primary" id="sendOtpBtn">Send SMS Code</button>
-      <button type="button" class="btn-primary hidden" id="verifyOtpBtn" style="margin-top:8px;">Verify &amp; Log In</button>
+      <button type="button" class="btn-primary squish-target" id="sendOtpBtn">Send SMS Code</button>
+      <button type="button" class="btn-primary squish-target hidden" id="verifyOtpBtn" style="margin-top:8px;">Verify &amp; Log In</button>
     </form>
 
     <div style="text-align:center; font-size:0.8rem; color:var(--text-muted); font-weight:700; margin:12px 0;">OR</div>
-    <button type="button" class="btn-google" id="googleLoginBtn">
+    <button type="button" class="btn-google squish-target" id="googleLoginBtn">
       <span>🔵</span> Continue with Google
     </button>
   </div>
 
   <!-- ORDER CONFIRMATION MODAL -->
-  <div class="modal-box" id="orderSuccessModal" role="dialog" aria-modal="true">
+  <div class="modal-box" id="orderSuccessModal" role="dialog" aria-modal="true" aria-labelledby="orderPlacedTitle">
     <div style="text-align:center;">
-      <div style="font-size:2.6rem;">🎉🍡✨</div>
-      <h3 style="font-family:var(--font-display); font-size:1.4rem; color:var(--choco-dark); margin-top:4px;">
-        MOCHI BITES Order Placed!
+      <div id="celebrateMascotMount" style="width:92px; height:92px; margin:0 auto;"></div>
+      <h3 id="orderPlacedTitle" style="font-family:var(--font-display); font-size:1.45rem; color:var(--choco-dark); margin-top:4px;">
+        Yay! Your Mochi Order is In! 🎉
       </h3>
-      <div style="background:#fff2f8; border:2px dashed var(--berry-pink); border-radius:18px; padding:12px; margin:12px 0;">
+      <p style="font-size:0.86rem; color:var(--text-muted); font-weight:700; margin-top:4px;">
+        Your mochi are being squished with love!
+      </p>
+      <div style="background:var(--surface-soft); border:2px dashed var(--berry-pink); border-radius:18px; padding:12px; margin:12px 0;">
         <div style="font-size:0.76rem; font-weight:700; color:var(--text-muted);">ORDER NUMBER</div>
         <div id="confirmedOrderNumber" style="font-family:var(--font-display); font-size:1.75rem; color:var(--berry-pink-dark);">MOCHI-0001</div>
         <div id="confirmedOrderStatus" style="font-size:0.82rem; font-weight:700; margin-top:4px;"></div>
       </div>
       <div style="display:flex; flex-direction:column; gap:8px;">
-        <button type="button" class="btn-primary" id="goToMyOrdersBtn">📦 View in My Orders</button>
-        <button type="button" class="btn-secondary" id="closeSuccessModalBtn">Back to Menu</button>
+        <button type="button" class="btn-primary squish-target" id="goToMyOrdersBtn">📦 View in My Orders</button>
+        <button type="button" class="btn-secondary squish-target" id="closeSuccessModalBtn">Back to Menu</button>
       </div>
     </div>
   </div>
 
   <script>
-    function getMochiIllustration(outerColor, innerColor, drizzleColor, cheeks = true) {
+    // SINGLE BRAND NAME CONFIG
+    const BRAND_NAME = 'MOCHI';
+
+    // INLINE SVG BRAND MASCOT (Round squishy white mochi, tiny smile, pink blush, chocolate drip on top, sitting on soft cloud)
+    function getBrandMascotSvg(sizeClass = 'brand-logo-svg', heartEyes = false, sleepy = false) {
       return `
-        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="60" cy="96" rx="38" ry="8" fill="rgba(74,37,24,0.12)"/>
-          <path d="M22,74 C22,42 38,28 60,28 C82,28 98,42 98,74 C98,88 84,94 60,94 C36,94 22,88 22,74 Z" fill="${outerColor}" stroke="#4a2518" stroke-width="3"/>
-          <path d="M32,52 C42,38 78,38 88,52 C82,60 72,54 64,61 C56,67 48,55 39,60 C35,62 32,56 32,52 Z" fill="${drizzleColor}" opacity="0.92"/>
-          <circle cx="60" cy="70" r="14" fill="${innerColor}" opacity="0.45"/>
-          ${cheeks ? `
-            <circle cx="46" cy="64" r="3.2" fill="#4a2518"/>
-            <circle cx="74" cy="64" r="3.2" fill="#4a2518"/>
-            <circle cx="47" cy="63" r="1.1" fill="#ffffff"/>
-            <circle cx="75" cy="63" r="1.1" fill="#ffffff"/>
-            <ellipse cx="40" cy="70" rx="4.5" ry="2.6" fill="#ff8fab" opacity="0.75"/>
-            <ellipse cx="80" cy="70" rx="4.5" ry="2.6" fill="#ff8fab" opacity="0.75"/>
-            <path d="M55,69 Q60,74 65,69" fill="none" stroke="#4a2518" stroke-width="2.5" stroke-linecap="round"/>
-          ` : ''}
-          <circle cx="26" cy="30" r="3" fill="#ffd166"/>
-          <circle cx="95" cy="34" r="2.5" fill="#ff6fa5"/>
+        <svg class="${sizeClass}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${BRAND_NAME} mascot logo">
+          <!-- Soft Cloud Base -->
+          <path d="M22,96 C14,96 10,89 14,82 C16,74 26,71 33,75 C38,67 51,66 58,73 C65,66 78,67 83,75 C91,71 101,75 103,83 C107,90 102,96 94,96 Z" fill="#ffffff" stroke="#e2d4f0" stroke-width="2.5"/>
+          <!-- Squishy White Mochi Body -->
+          <path d="M28,76 C28,44 41,28 60,28 C79,28 92,44 92,76 C92,86 79,90 60,90 C41,90 28,86 28,76 Z" fill="#fffdf9" stroke="#4a2518" stroke-width="3"/>
+          <!-- Glossy Highlight -->
+          <ellipse cx="43" cy="44" rx="7" ry="4" transform="rotate(-25 43 44)" fill="#ffffff" opacity="0.9"/>
+          <!-- Small Chocolate Drip on Top -->
+          <path d="M40,35 C47,26 73,26 80,35 C77,42 71,38 66,44 C62,48 57,39 52,43 C47,46 43,39 40,35 Z" fill="#4a2518"/>
+          <!-- Face Expressions -->
+          ${sleepy ? `
+            <path d="M44,62 Q48,66 52,62" fill="none" stroke="#4a2518" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M68,62 Q72,66 76,62" fill="none" stroke="#4a2518" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="84" y="42" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#8558c9">zZ</text>
+          ` : heartEyes ? `
+            <text x="41" y="66" font-size="13">💖</text>
+            <text x="66" y="66" font-size="13">💖</text>
+          ` : `
+            <g class="mascot-eye">
+              <circle cx="48" cy="61" r="3.4" fill="#4a2518"/>
+              <circle cx="49.2" cy="59.8" r="1.2" fill="#ffffff"/>
+            </g>
+            <g class="mascot-eye">
+              <circle cx="72" cy="61" r="3.4" fill="#4a2518"/>
+              <circle cx="73.2" cy="59.8" r="1.2" fill="#ffffff"/>
+            </g>
+          `}
+          <!-- Pink Blush Cheeks -->
+          <ellipse cx="41" cy="67" rx="5" ry="2.8" fill="#ff85b3" opacity="0.8"/>
+          <ellipse cx="79" cy="67" rx="5" ry="2.8" fill="#ff85b3" opacity="0.8"/>
+          <!-- Tiny Smiling Mouth -->
+          <path d="M56,66 Q60,71 64,66" fill="none" stroke="#4a2518" stroke-width="2.5" stroke-linecap="round"/>
         </svg>`;
     }
 
-    function getPackIllustration() {
+    // Apply BRAND_NAME and Mascot SVG to Header, Loader, Hero, Footer, Favicon & OG Image
+    function applyBrandIdentity() {
+      document.title = `${BRAND_NAME} — Dreamy Dessert Cloud World`;
+      document.getElementById('headerBrandName').textContent = BRAND_NAME;
+      document.querySelectorAll('.brand-text-ref').forEach((el) => (el.textContent = BRAND_NAME));
+
+      document.getElementById('headerLogoMount').innerHTML = getBrandMascotSvg('brand-logo-svg');
+      document.getElementById('loaderMascotMount').innerHTML = getBrandMascotSvg('');
+      document.getElementById('heroMascotMount').innerHTML = getBrandMascotSvg('');
+      document.getElementById('footerLogoMount').innerHTML = getBrandMascotSvg('brand-logo-svg');
+      document.getElementById('celebrateMascotMount').innerHTML = getBrandMascotSvg('', true);
+
+      // Encode inline SVG as Favicon and Open Graph Image data URI
+      const rawSvg = getBrandMascotSvg('').replace(/\s+/g, ' ').trim();
+      const svgDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(rawSvg);
+      document.getElementById('dynamicFavicon').setAttribute('href', svgDataUri);
+      document.getElementById('dynamicOgImage').setAttribute('content', svgDataUri);
+    }
+
+    // CUSTOM PRODUCT SVG ILLUSTRATIONS
+    function svgMochico() {
       return `
-        <svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg">
-          <rect x="14" y="34" width="132" height="58" rx="18" fill="#fff0f6" stroke="#4a2518" stroke-width="3"/>
-          <circle cx="38" cy="54" r="15" fill="#6d3826" stroke="#4a2518" stroke-width="2.5"/>
-          <circle cx="66" cy="50" r="15" fill="#fffdf5" stroke="#4a2518" stroke-width="2.5"/>
-          <circle cx="94" cy="50" r="15" fill="#f6bd60" stroke="#4a2518" stroke-width="2.5"/>
-          <circle cx="122" cy="54" r="15" fill="#9b5de5" stroke="#4a2518" stroke-width="2.5"/>
-          <circle cx="80" cy="74" r="16" fill="#52b788" stroke="#4a2518" stroke-width="2.5"/>
-          <circle cx="75" cy="72" r="2" fill="#4a2518"/>
-          <circle cx="85" cy="72" r="2" fill="#4a2518"/>
-          <path d="M77,76 Q80,79 83,76" fill="none" stroke="#4a2518" stroke-width="2" stroke-linecap="round"/>
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mochico chocolate mochi">
+          <ellipse cx="60" cy="96" rx="36" ry="7" fill="rgba(74,37,24,0.14)"/>
+          <path d="M22,74 C22,42 38,28 60,28 C82,28 98,42 98,74 C98,87 84,93 60,93 C36,93 22,87 22,74 Z" fill="#7c4734" stroke="#4a2518" stroke-width="3"/>
+          <!-- Glossy Drizzle -->
+          <path d="M30,54 C40,36 80,36 90,54 C84,63 75,55 68,64 C60,72 52,55 44,63 C38,68 33,59 30,54 Z" fill="#3d1c10"/>
+          <path d="M40,42 Q56,35 72,42" fill="none" stroke="#a66a53" stroke-width="3" stroke-linecap="round"/>
+          <!-- Cocoa Dusting Dots -->
+          <circle cx="48" cy="34" r="1.4" fill="#d7a896"/><circle cx="60" cy="32" r="1.6" fill="#d7a896"/><circle cx="71" cy="35" r="1.3" fill="#d7a896"/>
+          <circle cx="47" cy="68" r="3" fill="#2b1209"/><circle cx="73" cy="68" r="3" fill="#2b1209"/>
+          <path d="M56,73 Q60,77 64,73" fill="none" stroke="#2b1209" stroke-width="2.4" stroke-linecap="round"/>
         </svg>`;
     }
 
-    function getDrinkIllustration(liquidColor, topFoamColor, fruitAccent) {
+    function svgMilkyMocho() {
       return `
-        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="60" cy="102" rx="28" ry="6" fill="rgba(74,37,24,0.12)"/>
-          <line x1="68" y1="14" x2="58" y2="54" stroke="#ff5e9c" stroke-width="5" stroke-linecap="round"/>
-          <path d="M36,38 L84,38 L78,96 C77,100 73,102 68,102 L52,102 C47,102 43,100 42,96 Z" fill="${liquidColor}" stroke="#4a2518" stroke-width="3"/>
-          <path d="M37,44 Q60,50 83,44" fill="none" stroke="${topFoamColor}" stroke-width="4" stroke-linecap="round"/>
-          <rect x="47" y="54" width="11" height="11" rx="3" fill="rgba(255,255,255,0.65)" transform="rotate(14 47 54)"/>
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Milky Mocho milk mochi">
+          <ellipse cx="60" cy="96" rx="36" ry="7" fill="rgba(74,37,24,0.12)"/>
+          <!-- Milk Splash Behind -->
+          <path d="M20,76 Q14,56 26,52 Q24,66 34,68 M100,76 Q106,56 94,52 Q96,66 86,68" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="22" cy="44" r="3.5" fill="#ffffff"/><circle cx="98" cy="44" r="3.5" fill="#ffffff"/>
+          <path d="M22,74 C22,42 38,28 60,28 C82,28 98,42 98,74 C98,87 84,93 60,93 C36,93 22,87 22,74 Z" fill="#fffdf8" stroke="#4a2518" stroke-width="3"/>
+          <!-- Tiny Cream Swirl on Top -->
+          <path d="M52,32 C52,22 68,22 68,31 C68,36 55,36 56,30" fill="#fff3d6" stroke="#d9b982" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="42" cy="45" rx="7" ry="3.5" transform="rotate(-22 42 45)" fill="#ffffff"/>
+          <circle cx="47" cy="66" r="3" fill="#4a2518"/><circle cx="73" cy="66" r="3" fill="#4a2518"/>
+          <ellipse cx="40" cy="72" rx="4.5" ry="2.5" fill="#ff9ebb" opacity="0.75"/>
+          <ellipse cx="80" cy="72" rx="4.5" ry="2.5" fill="#ff9ebb" opacity="0.75"/>
+          <path d="M56,71 Q60,75 64,71" fill="none" stroke="#4a2518" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    function svgMochoMel() {
+      return `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MochoMel caramel mochi">
+          <ellipse cx="60" cy="96" rx="36" ry="7" fill="rgba(74,37,24,0.12)"/>
+          <path d="M22,74 C22,42 38,28 60,28 C82,28 98,42 98,74 C98,87 84,93 60,93 C36,93 22,87 22,74 Z" fill="#f7c46c" stroke="#4a2518" stroke-width="3"/>
+          <!-- Caramel Swirl & Drip -->
+          <path d="M32,50 C44,35 76,35 88,50 C82,60 74,52 68,64 C63,74 56,54 48,62 C41,68 35,56 32,50 Z" fill="#d97724"/>
+          <path d="M46,38 Q60,31 74,38" fill="none" stroke="#ffe3a8" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="47" cy="67" r="3" fill="#4a2518"/><circle cx="73" cy="67" r="3" fill="#4a2518"/>
+          <path d="M56,72 Q60,76 64,72" fill="none" stroke="#4a2518" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    function svgMochoUbe() {
+      return `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MochoUbe ube mochi">
+          <ellipse cx="60" cy="96" rx="36" ry="7" fill="rgba(74,37,24,0.12)"/>
+          <path d="M22,74 C22,42 38,28 60,28 C82,28 98,42 98,74 C98,87 84,93 60,93 C36,93 22,87 22,74 Z" fill="#a675e8" stroke="#4a2518" stroke-width="3"/>
+          <!-- Ube Halaya Swirl -->
+          <path d="M36,48 C48,34 72,34 84,48 C76,56 64,46 56,55 C48,62 40,54 36,48 Z" fill="#6b35b8"/>
+          <!-- Sprinkles -->
+          <rect x="46" y="38" width="6" height="2.6" rx="1.3" fill="#ffd166" transform="rotate(25 46 38)"/>
+          <rect x="64" y="36" width="6" height="2.6" rx="1.3" fill="#ff70a6" transform="rotate(-20 64 36)"/>
+          <rect x="56" y="45" width="6" height="2.6" rx="1.3" fill="#ffffff" transform="rotate(12 56 45)"/>
+          <circle cx="47" cy="67" r="3" fill="#4a2518"/><circle cx="73" cy="67" r="3" fill="#4a2518"/>
+          <path d="M56,72 Q60,76 64,72" fill="none" stroke="#4a2518" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    function svgMochoDan() {
+      return `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MochoDan pandan mochi">
+          <ellipse cx="60" cy="96" rx="36" ry="7" fill="rgba(74,37,24,0.12)"/>
+          <path d="M22,74 C22,42 38,28 60,28 C82,28 98,42 98,74 C98,87 84,93 60,93 C36,93 22,87 22,74 Z" fill="#6ec498" stroke="#4a2518" stroke-width="3"/>
+          <!-- Pandan Leaves on Top -->
+          <path d="M58,32 Q42,16 34,26 Q46,34 58,32 Z" fill="#2d6a4f" stroke="#1b4332" stroke-width="1.8"/>
+          <path d="M62,32 Q78,16 86,26 Q74,34 62,32 Z" fill="#40916c" stroke="#1b4332" stroke-width="1.8"/>
+          <ellipse cx="42" cy="46" rx="7" ry="3.5" transform="rotate(-22 42 46)" fill="#b7e4c7" opacity="0.8"/>
+          <circle cx="47" cy="67" r="3" fill="#4a2518"/><circle cx="73" cy="67" r="3" fill="#4a2518"/>
+          <path d="M56,72 Q60,76 64,72" fill="none" stroke="#4a2518" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    function svgMochoPack() {
+      return `
+        <svg viewBox="0 0 150 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mocho Pack gift box with 5 mochi">
+          <!-- Open Gift Box Lid -->
+          <path d="M22,34 L36,16 L114,16 L128,34 Z" fill="#ff85b3" stroke="#4a2518" stroke-width="2.8" stroke-linejoin="round"/>
+          <!-- Gift Box Base -->
+          <rect x="16" y="34" width="118" height="62" rx="16" fill="#fff0f6" stroke="#4a2518" stroke-width="3"/>
+          <!-- 5 Flavor Mochi Inside -->
+          <circle cx="38" cy="54" r="14" fill="#7c4734" stroke="#4a2518" stroke-width="2.4"/>
+          <circle cx="63" cy="50" r="14" fill="#fffdf8" stroke="#4a2518" stroke-width="2.4"/>
+          <circle cx="88" cy="50" r="14" fill="#f7c46c" stroke="#4a2518" stroke-width="2.4"/>
+          <circle cx="113" cy="54" r="14" fill="#a675e8" stroke="#4a2518" stroke-width="2.4"/>
+          <circle cx="75" cy="75" r="15" fill="#6ec498" stroke="#4a2518" stroke-width="2.4"/>
+          <!-- Ribbon Bow -->
+          <path d="M62,34 L75,26 L88,34 L75,42 Z" fill="#ff4791" stroke="#4a2518" stroke-width="2"/>
+        </svg>`;
+    }
+
+    function svgDrinkCup(liquidFill, waveFill, garnishSvg, label) {
+      return `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+          <ellipse cx="60" cy="104" rx="26" ry="6" fill="rgba(74,37,24,0.14)"/>
+          <!-- Straw -->
+          <line x1="68" y1="12" x2="58" y2="56" stroke="#ff5d9e" stroke-width="5.5" stroke-linecap="round"/>
+          <!-- Glass Cup -->
+          <path d="M36,36 L84,36 L78,96 C77,100 73,102 68,102 L52,102 C47,102 43,100 42,96 Z" fill="${liquidFill}" stroke="#4a2518" stroke-width="3"/>
+          <!-- Animated Liquid Wave -->
+          <path class="drink-wave" d="M38,46 Q49,41 60,46 T82,46" fill="none" stroke="${waveFill}" stroke-width="4" stroke-linecap="round"/>
+          <!-- Ice Cubes -->
+          <rect x="46" y="54" width="11" height="11" rx="3" fill="rgba(255,255,255,0.65)" transform="rotate(14 46 54)"/>
           <rect x="62" y="66" width="11" height="11" rx="3" fill="rgba(255,255,255,0.65)" transform="rotate(-12 62 66)"/>
-          ${fruitAccent}
+          <!-- Rising Bubbles -->
+          <circle class="drink-bubble" cx="50" cy="86" r="2.5" fill="#ffffff"/>
+          <circle class="drink-bubble" cx="68" cy="82" r="2" fill="#ffffff" style="animation-delay:-1s;"/>
+          <!-- Glossy Cup Shine -->
+          <line x1="43" y1="44" x2="46" y2="90" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+          ${garnishSvg}
         </svg>`;
     }
 
+    // PRODUCTS CONFIG (Supports optional `image` URL for real photos with lazy load + blur-up)
     const PRODUCTS = [
       {
         id: 'mochico',
@@ -853,69 +1703,75 @@
         price: 49,
         theme: 'chocolate',
         emoji: '🍫',
-        art: getMochiIllustration('#7f4f3c', '#3d1e12', '#4a2518'),
-        description: 'Cloud-soft cocoa mochi stuffed with rich, velvety melted chocolate ganache.',
+        image: '',
+        svgArt: svgMochico(),
+        description: 'Cloud-soft cocoa mochi with a glossy chocolate drizzle and fine cocoa dusting.',
         available: true
       },
       {
-        id: 'milky-mochi',
-        name: 'Milky Mochi',
+        id: 'milky-mocho',
+        name: 'Milky Mocho',
         subtitle: 'Mochi Milk',
         category: 'food',
         price: 49,
         theme: 'milk',
         emoji: '🥛',
-        art: getMochiIllustration('#fffdf7', '#fceabb', '#f7e5c6'),
-        description: 'Pillowy snow-white mochi filled with sweet, creamy Hokkaido-style milk cream.',
+        image: '',
+        svgArt: svgMilkyMocho(),
+        description: 'Snow-white mochi with a fresh milk splash and a tiny Hokkaido cream swirl.',
         available: true
       },
       {
-        id: 'mochimel',
-        name: 'MochiMel',
+        id: 'mochomel',
+        name: 'MochoMel',
         subtitle: 'Mochi Caramel',
         category: 'food',
         price: 49,
         theme: 'caramel',
         emoji: '🍯',
-        art: getMochiIllustration('#f8c273', '#d97724', '#c96a1b'),
-        description: 'Chewy golden mochi swirled with buttery salted caramel drizzle.',
+        image: '',
+        svgArt: svgMochoMel(),
+        description: 'Golden chewy mochi crowned with a rich salted caramel swirl and drip.',
         available: true
       },
       {
-        id: 'mochibe',
-        name: 'Mochibe',
+        id: 'mochoube',
+        name: 'MochoUbe',
         subtitle: 'Mochi Ube',
         category: 'food',
         price: 49,
         theme: 'ube',
         emoji: '🍠',
-        art: getMochiIllustration('#a879e8', '#5e35b1', '#7e57c2'),
-        description: 'Authentic purple yam halaya tucked inside soft, fragrant ube mochi.',
+        image: '',
+        svgArt: svgMochoUbe(),
+        description: 'Velvety purple yam mochi topped with ube halaya swirl and pastel sprinkles.',
         available: true
       },
       {
-        id: 'mochidan',
-        name: 'MochiDan',
+        id: 'mochodan',
+        name: 'MochoDan',
         subtitle: 'Mochi Pandan',
         category: 'food',
         price: 49,
         theme: 'pandan',
         emoji: '🌿',
-        art: getMochiIllustration('#74c69d', '#2d6a4f', '#40916c'),
-        description: 'Sweet buko-pandan cream wrapped in fresh aromatic pandan mochi.',
+        image: '',
+        svgArt: svgMochoDan(),
+        description: 'Fragrant green pandan mochi garnished with fresh garden pandan leaves.',
         available: true
       },
       {
-        id: 'mochi-pack',
-        name: 'Mochi Pack',
-        subtitle: 'All 5 Flavors in 1',
+        id: 'mocho-pack',
+        name: 'Mocho Pack',
+        subtitle: 'All 5 Flavors in 1 Gift Box',
         category: 'food',
         price: 179,
         theme: 'rainbow',
         badge: 'Best Value',
-        emoji: '🍡',
-        art: getPackIllustration(),
-        description: 'Includes 1 Mochico, 1 Milky Mochi, 1 MochiMel, 1 Mochibe & 1 MochiDan!',
+        emoji: '🎁',
+        image: '',
+        svgArt: svgMochoPack(),
+        description: 'An open gift box holding all 5 signature mochi: Mochico, Milky Mocho, MochoMel, MochoUbe & MochoDan!',
         available: true
       },
       {
@@ -926,8 +1782,10 @@
         price: 25,
         theme: 'pineapple',
         emoji: '🍍',
-        art: getDrinkIllustration('#ffd166', '#fff3b0', '<circle cx="84" cy="36" r="11" fill="#ffb703" stroke="#4a2518" stroke-width="2.5"/>'),
-        description: 'Sweet, sunny tropical pineapple juice served ice-cold.',
+        splashColor: '#ffd166',
+        image: '',
+        svgArt: svgDrinkCup('#ffd166', '#fff3b0', '<path d="M74,36 L94,24 A14,14 0 0,1 88,44 Z" fill="#ffb703" stroke="#4a2518" stroke-width="2.4"/>', 'Pineapple Juice'),
+        description: 'Ice-cold sunny pineapple juice served with a juicy pineapple wedge.',
         available: true
       },
       {
@@ -938,20 +1796,24 @@
         price: 25,
         theme: 'lemonade',
         emoji: '🍋',
-        art: getDrinkIllustration('#fef08a', '#ffffff', '<circle cx="84" cy="36" r="11" fill="#fde047" stroke="#4a2518" stroke-width="2.5"/>'),
-        description: 'Crisp, zesty house lemonade that pairs wonderfully with sweet mochi.',
+        splashColor: '#fde047',
+        image: '',
+        svgArt: svgDrinkCup('#fef08a', '#ffffff', '<circle cx="84" cy="36" r="11" fill="#fde047" stroke="#4a2518" stroke-width="2.4"/><line x1="77" y1="36" x2="91" y2="36" stroke="#ffffff" stroke-width="1.8"/>', 'Lemonade Juice'),
+        description: 'Zesty house-squeezed lemonade over crystal ice with a fresh lemon wheel.',
         available: true
       },
       {
-        id: 'apple-juice',
-        name: 'Apple Juice',
-        subtitle: 'Crisp Orchard Cooler',
+        id: 'nestea',
+        name: 'Nestea',
+        subtitle: 'Classic Iced Lemon Tea',
         category: 'drink',
         price: 25,
-        theme: 'apple',
-        emoji: '🍎',
-        art: getDrinkIllustration('#f59e0b', '#fef3c7', '<circle cx="84" cy="36" r="11" fill="#ef4444" stroke="#4a2518" stroke-width="2.5"/><path d="M84,24 Q89,19 92,24" fill="none" stroke="#2f9e66" stroke-width="3" stroke-linecap="round"/>'),
-        description: 'Refreshing sweet red apple juice — an all-time favorite merienda drink.',
+        theme: 'nestea',
+        emoji: '🧊',
+        splashColor: '#d97706',
+        image: '',
+        svgArt: svgDrinkCup('#d97706', '#fde68a', '<path d="M82,36 Q92,22 98,30 Q90,40 82,36 Z" fill="#2f9e66" stroke="#4a2518" stroke-width="2.2"/>', 'Nestea Iced Tea'),
+        description: 'Refreshing brewed iced tea with a crisp tea leaf garnish and ice cubes.',
         available: true
       },
     ];
@@ -988,6 +1850,47 @@
     let isFirstTimeBuyer = false;
     let pendingCheckoutAfterLogin = false;
 
+    // THEME TOGGLE (Light & Midnight Dessert)
+    const savedTheme = localStorage.getItem('mochi_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    document.getElementById('themeToggleBtn').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('mochi_theme', next);
+      document.getElementById('themeToggleBtn').textContent = next === 'dark' ? '☀️' : '🌙';
+    });
+
+    // STICKY HEADER SHRINK ON SCROLL
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('stickyHeader');
+      if (window.scrollY > 28) header.classList.add('shrunk');
+      else header.classList.remove('shrunk');
+    }, { passive: true });
+
+    // MASCOT WIGGLE ON TAP/HOVER
+    document.getElementById('brandHomeBtn').addEventListener('click', () => {
+      const svg = document.querySelector('#headerLogoMount svg');
+      if (svg) {
+        svg.classList.remove('wiggle');
+        void svg.offsetWidth;
+        svg.classList.add('wiggle');
+      }
+      switchMainTab('menu');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // MOUNT ORBITING HERO MOCHI
+    function mountHeroOrbit() {
+      document.getElementById('orbit1').innerHTML = svgMochico();
+      document.getElementById('orbit2').innerHTML = svgMilkyMocho();
+      document.getElementById('orbit3').innerHTML = svgMochoMel();
+      document.getElementById('orbit4').innerHTML = svgMochoUbe();
+      document.getElementById('orbit5').innerHTML = svgMochoDan();
+    }
+
     async function callApi(payload) {
       const headers = {
         'Content-Type': 'application/json',
@@ -1015,29 +1918,49 @@
       return /^09\d{9}$/.test(phone);
     }
 
-    // FLY-TO-CART ANIMATION
-    function animateAddToCart(sourceBtn, emoji) {
-      const cartBtn = document.getElementById('floatingCartBtn');
-      if (!sourceBtn || !cartBtn) return;
+    // DRINK SPLASH & FLY-TO-CART ANIMATION
+    function triggerDrinkSplash(x, y, color) {
+      for (let i = 0; i < 8; i++) {
+        const drop = document.createElement('div');
+        drop.className = 'splash-drop';
+        drop.style.background = color || '#ffd166';
+        drop.style.left = `${x}px`;
+        drop.style.top = `${y}px`;
+        const angle = (Math.PI * 2 * i) / 8;
+        const dist = 26 + Math.random() * 18;
+        drop.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        drop.style.setProperty('--dy', `${Math.sin(angle) * dist - 10}px`);
+        document.body.appendChild(drop);
+        setTimeout(() => drop.remove(), 580);
+      }
+    }
 
-      // Button tactile feedback
-      const originalText = sourceBtn.textContent;
+    function animateAddToCart(sourceBtn, product) {
+      const targetCartBtn = window.innerWidth < 768
+        ? document.getElementById('mobileBottomCartBtn')
+        : document.getElementById('headerCartBtn');
+      if (!sourceBtn || !targetCartBtn) return;
+
+      const origText = sourceBtn.textContent;
       sourceBtn.textContent = '✓ Added!';
       sourceBtn.classList.add('added-pop');
       setTimeout(() => {
-        sourceBtn.textContent = originalText;
+        sourceBtn.textContent = origText;
         sourceBtn.classList.remove('added-pop');
       }, 650);
 
-      // Flying bubble particle
       const startRect = sourceBtn.getBoundingClientRect();
-      const endRect = cartBtn.getBoundingClientRect();
+      const endRect = targetCartBtn.getBoundingClientRect();
+      const startX = startRect.left + startRect.width / 2 - 22;
+      const startY = startRect.top + startRect.height / 2 - 22;
+
+      if (product.category === 'drink') {
+        triggerDrinkSplash(startX + 22, startY + 22, product.splashColor);
+      }
 
       const particle = document.createElement('div');
       particle.className = 'fly-mochi-particle';
-      particle.textContent = emoji || '🍡';
-      const startX = startRect.left + startRect.width / 2 - 22;
-      const startY = startRect.top + startRect.height / 2 - 22;
+      particle.textContent = product.emoji || '🍡';
       particle.style.left = `${startX}px`;
       particle.style.top = `${startY}px`;
       document.body.appendChild(particle);
@@ -1050,17 +1973,71 @@
         particle.style.opacity = '0.15';
       });
 
+      // Header Mascot Happy Hop + Heart Eyes
+      const headerLogoMount = document.getElementById('headerLogoMount');
+      headerLogoMount.innerHTML = getBrandMascotSvg('brand-logo-svg happy-hop', true);
+      setTimeout(() => {
+        headerLogoMount.innerHTML = getBrandMascotSvg('brand-logo-svg', false);
+      }, 850);
+
       setTimeout(() => {
         particle.remove();
-        cartBtn.classList.remove('cart-bounce');
-        void cartBtn.offsetWidth;
-        cartBtn.classList.add('cart-bounce');
-      }, 600);
+        targetCartBtn.classList.remove('cart-bounce');
+        void targetCartBtn.offsetWidth;
+        targetCartBtn.classList.add('cart-bounce');
+
+        const badge = document.getElementById('headerCartCount');
+        badge.classList.remove('badge-pop');
+        void badge.offsetWidth;
+        badge.classList.add('badge-pop');
+      }, 620);
+    }
+
+    // CONFETTI BURST ON ORDER PLACED
+    function launchMochiConfetti() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#ff5d9e', '#7c4dff', '#ffd166', '#6ec498', '#7c4734', '#ffffff'];
+      const pieces = Array.from({ length: 75 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 14,
+        vy: -Math.random() * 13 - 4,
+        size: 7 + Math.random() * 7,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 12,
+      }));
+
+      let frame = 0;
+      function tick() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.42;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.roundRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.7, 3);
+          ctx.fill();
+          ctx.restore();
+        });
+        if (frame < 95) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(tick);
     }
 
     async function initStoreConfig() {
       populateZoneDropdown();
-
       try {
         const res = await callApi({ action: 'getStoreConfig' });
         const data = await res.json();
@@ -1074,7 +2051,7 @@
           return;
         }
       } catch (e) {
-        console.warn('Edge Function config fallback triggered:', e);
+        console.warn('Edge Function config fallback:', e);
       }
 
       try {
@@ -1097,14 +2074,10 @@
     function populateZoneDropdown() {
       const sel = document.getElementById('deliveryZoneSelect');
       const previousVal = sel.value;
-
       sel.innerHTML =
         `<option value="">-- Select City / Municipality --</option>` +
         deliveryZones
-          .map(
-            (z) =>
-              `<option value="${z.id}">${z.name} — ${formatPeso(z.shipping_fee)} (${z.estimated_time})</option>`
-          )
+          .map((z) => `<option value="${z.id}">${z.name} — ${formatPeso(z.shipping_fee)} (${z.estimated_time})</option>`)
           .join('');
 
       if (savedProfile?.last_zone_id && deliveryZones.some((z) => z.id === savedProfile.last_zone_id)) {
@@ -1159,6 +2132,7 @@
 
     function updateAuthHeaderUI() {
       const label = document.getElementById('accountHeaderLabel');
+      const mobileLabel = document.getElementById('mobileAccountLabel');
       const headerLogout = document.getElementById('headerLogoutBtn');
       if (currentUser) {
         const display =
@@ -1168,9 +2142,11 @@
           currentUser.phone ||
           'Account';
         label.textContent = display;
+        mobileLabel.textContent = display.split(' ')[0];
         headerLogout.classList.remove('hidden');
       } else {
         label.textContent = 'Log In';
+        mobileLabel.textContent = 'Log In';
         headerLogout.classList.add('hidden');
       }
     }
@@ -1232,14 +2208,17 @@
 
     document.getElementById('closeAuthModalBtn').addEventListener('click', closeAllOverlays);
     backdrop.addEventListener('click', closeAllOverlays);
-
-    document.getElementById('accountHeaderBtn').addEventListener('click', () => {
-      if (currentUser) {
-        switchMainTab('myOrders');
-      } else {
-        openAuthModal();
-      }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllOverlays();
     });
+
+    function handleAccountClick() {
+      if (currentUser) switchMainTab('myOrders');
+      else openAuthModal();
+    }
+
+    document.getElementById('accountHeaderBtn').addEventListener('click', handleAccountClick);
+    document.getElementById('mobileBottomAccountBtn').addEventListener('click', handleAccountClick);
 
     document.getElementById('headerLogoutBtn').addEventListener('click', async () => {
       await sbClient.auth.signOut();
@@ -1345,45 +2324,80 @@
       });
     });
 
+    // RENDER MENU CARDS WITH OPTIONAL REAL IMAGE BLUR-UP OR INLINE SVG
+    function renderProductVisual(p) {
+      if (p.image) {
+        return `
+          <div class="product-photo-wrap">
+            <img src="${p.image}" alt="${p.name} — ${p.subtitle}" loading="lazy" class="product-photo-img" onload="this.classList.add('loaded')" />
+          </div>`;
+      }
+      return p.svgArt;
+    }
+
     function renderMenu() {
       const foodsGrid = document.getElementById('foodsGrid');
       const drinksGrid = document.getElementById('drinksGrid');
       foodsGrid.innerHTML = '';
       drinksGrid.innerHTML = '';
 
-      PRODUCTS.forEach((p) => {
+      PRODUCTS.forEach((p, idx) => {
         const card = document.createElement('article');
+        card.style.transitionDelay = `${(idx % 3) * 70}ms`;
         if (p.category === 'food') {
-          card.className = `mochi-card theme-${p.theme}`;
+          card.className = `mochi-card theme-${p.theme} squish-target reveal-item`;
           card.innerHTML = `
             ${p.badge ? `<div class="best-value-ribbon">${p.badge}</div>` : ''}
             <div>
-              <div class="product-art-box">${p.art}</div>
+              <div class="product-art-box">${renderProductVisual(p)}</div>
               <h3 class="mochi-name">${p.name}</h3>
               <div class="mochi-sub">${p.subtitle}</div>
               <p class="mochi-desc">${p.description}</p>
             </div>
             <div class="card-footer">
               <span class="price-tag">${formatPeso(p.price)}</span>
-              <button type="button" class="btn-add" data-add-id="${p.id}">+ Add</button>
+              <button type="button" class="btn-add squish-target" data-add-id="${p.id}" aria-label="Add ${p.name} to cart">+ Add</button>
             </div>`;
           foodsGrid.appendChild(card);
         } else {
-          card.className = `drink-glass-card drink-${p.theme}`;
+          card.className = `drink-glass-card drink-${p.theme} squish-target reveal-item`;
           card.innerHTML = `
             <div>
-              <div class="product-art-box">${p.art}</div>
+              <div class="product-art-box">${renderProductVisual(p)}</div>
               <h3 class="mochi-name">${p.name}</h3>
               <div class="mochi-sub">${p.subtitle}</div>
               <p class="mochi-desc">${p.description}</p>
             </div>
             <div class="card-footer">
               <span class="price-tag">${formatPeso(p.price)}</span>
-              <button type="button" class="btn-add" data-add-id="${p.id}">+ Add</button>
+              <button type="button" class="btn-add squish-target" data-add-id="${p.id}" aria-label="Add ${p.name} to cart">+ Add</button>
             </div>`;
           drinksGrid.appendChild(card);
         }
       });
+
+      setupScrollReveal();
+    }
+
+    // INTERSECTION OBSERVER SCROLL REVEAL
+    function setupScrollReveal() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('revealed'));
+        return;
+      }
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      items.forEach((el) => obs.observe(el));
     }
 
     function saveCart() {
@@ -1391,18 +2405,27 @@
       updateCartUI();
     }
 
-    function updateCartUI() {
+    function updateCartUI(animatedId = null) {
       const count = cart.reduce((s, i) => s + i.qty, 0);
       const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      document.getElementById('floatingCartCount').textContent = count;
-      document.getElementById('floatingCartTotal').textContent = formatPeso(sub);
+      document.getElementById('headerCartCount').textContent = count;
+      document.getElementById('mobileCartCount').textContent = count;
       document.getElementById('drawerSubtotal').textContent = formatPeso(sub);
 
       const container = document.getElementById('cartItemsContainer');
       const btn = document.getElementById('drawerCheckoutBtn');
       if (cart.length === 0) {
-        container.innerHTML = `<p style="text-align:center; padding:28px; color:var(--text-muted); font-weight:700;">Your cart is empty!</p>`;
         btn.disabled = true;
+        container.innerHTML = `
+          <div style="text-align:center; padding:28px 16px;">
+            <div style="width:96px; height:96px; margin:0 auto;">${getBrandMascotSvg('', false, true)}</div>
+            <div style="font-family:var(--font-display); font-size:1.15rem; color:var(--choco-dark); margin-top:6px;">
+              Your cart is taking a nap...
+            </div>
+            <p style="font-size:0.86rem; color:var(--text-muted); font-weight:700; margin-top:4px;">
+              Add some squishy mochi or cloud coolers to wake it up!
+            </p>
+          </div>`;
       } else {
         btn.disabled = false;
         container.innerHTML = cart
@@ -1414,9 +2437,9 @@
                 <div style="font-size:0.82rem; color:var(--text-muted);">${formatPeso(i.price)} × ${i.qty} = <strong>${formatPeso(i.price * i.qty)}</strong></div>
               </div>
               <div class="qty-controls">
-                <button type="button" class="qty-btn" data-qty-id="${i.id}" data-delta="-1">−</button>
-                <strong>${i.qty}</strong>
-                <button type="button" class="qty-btn" data-qty-id="${i.id}" data-delta="1">+</button>
+                <button type="button" class="qty-btn squish-target" data-qty-id="${i.id}" data-delta="-1" aria-label="Decrease quantity of ${i.name}">−</button>
+                <strong class="${animatedId === i.id ? 'qty-num-pop' : ''}">${i.qty}</strong>
+                <button type="button" class="qty-btn squish-target" data-qty-id="${i.id}" data-delta="1" aria-label="Increase quantity of ${i.name}">+</button>
               </div>
             </div>`
           )
@@ -1433,26 +2456,31 @@
         if (found) found.qty += 1;
         else cart.push({ id: prod.id, name: prod.name, category: prod.category, price: prod.price, qty: 1 });
         saveCart();
-        animateAddToCart(addBtn, prod.emoji);
+        animateAddToCart(addBtn, prod);
         return;
       }
       const qtyBtn = e.target.closest('[data-qty-id]');
       if (qtyBtn) {
-        const idx = cart.findIndex((c) => c.id === qtyBtn.dataset.qtyId);
+        const targetId = qtyBtn.dataset.qtyId;
+        const idx = cart.findIndex((c) => c.id === targetId);
         if (idx > -1) {
           cart[idx].qty += parseInt(qtyBtn.dataset.delta, 10);
           if (cart[idx].qty <= 0) cart.splice(idx, 1);
-          saveCart();
+          localStorage.setItem('mochi_bites_cart_v2', JSON.stringify(cart));
+          updateCartUI(targetId);
           renderCheckoutSummary();
         }
       }
     });
 
-    document.getElementById('floatingCartBtn').addEventListener('click', () => {
+    function openCartDrawer() {
       closeAllOverlays();
       backdrop.classList.add('open');
       cartDrawer.classList.add('open');
-    });
+    }
+
+    document.getElementById('headerCartBtn').addEventListener('click', openCartDrawer);
+    document.getElementById('mobileBottomCartBtn').addEventListener('click', openCartDrawer);
     document.getElementById('closeCartBtn').addEventListener('click', closeAllOverlays);
 
     document.getElementById('drawerCheckoutBtn').addEventListener('click', () => {
@@ -1478,12 +2506,11 @@
 
     document.getElementById('backToMenuBtn').addEventListener('click', () => {
       document.getElementById('checkoutSection').classList.add('hidden');
-      backdrop.classList.add('open');
-      cartDrawer.classList.add('open');
+      openCartDrawer();
     });
 
     document.querySelectorAll('[data-fulfillment]').forEach((pill) => {
-      pill.addEventListener('click', () => {
+      const selectFulfillment = () => {
         document.querySelectorAll('[data-fulfillment]').forEach((p) => p.classList.remove('active'));
         pill.classList.add('active');
         fulfillmentType = pill.dataset.fulfillment;
@@ -1503,6 +2530,13 @@
         }
         updateSelectedZoneEta();
         renderCheckoutSummary();
+      };
+      pill.addEventListener('click', selectFulfillment);
+      pill.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectFulfillment();
+        }
       });
     });
 
@@ -1520,20 +2554,27 @@
           submitBtn.textContent = '⚡ Pay with GCash';
         } else {
           manualBox.classList.remove('hidden');
-          submitBtn.textContent = '✨ Place MOCHI BITES Order';
+          submitBtn.textContent = `✨ Place ${BRAND_NAME} Order`;
         }
       } else {
-        submitBtn.textContent = '✨ Place MOCHI BITES Order';
+        submitBtn.textContent = `✨ Place ${BRAND_NAME} Order`;
       }
     }
 
     document.querySelectorAll('[data-payment]').forEach((pill) => {
-      pill.addEventListener('click', () => {
+      const selectPay = () => {
         document.querySelectorAll('[data-payment]').forEach((p) => p.classList.remove('active'));
         pill.classList.add('active');
         paymentMethod = pill.dataset.payment;
         updatePaymentUi();
         renderCheckoutSummary();
+      };
+      pill.addEventListener('click', selectPay);
+      pill.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectPay();
+        }
       });
     });
 
@@ -1572,7 +2613,7 @@
 
       document.getElementById('checkoutSummaryBox').innerHTML = `
         ${cart.map((i) => `<div class="summary-line"><span>${i.qty}× ${i.name}</span><strong>${formatPeso(i.price * i.qty)}</strong></div>`).join('')}
-        <div class="summary-line" style="border-top:1px solid #f5c2d7; padding-top:6px; margin-top:6px;">
+        <div class="summary-line" style="border-top:1px solid var(--border-soft); padding-top:6px; margin-top:6px;">
           <span>Subtotal</span><span>${formatPeso(sub)}</span>
         </div>
         <div class="summary-line"><span>🛵 Shipping Fee</span><span>${shipLabel}</span></div>
@@ -1636,7 +2677,7 @@
 
       const btn = document.getElementById('placeOrderBtn');
       btn.disabled = true;
-      btn.textContent = 'Processing order... ☁️';
+      btn.textContent = 'Squishing your order... ☁️';
 
       try {
         let paymentScreenshotUrl = null;
@@ -1675,6 +2716,7 @@
         document.getElementById('confirmedOrderStatus').textContent = `Status: ${data.order.status}`;
         backdrop.classList.add('open');
         successModal.classList.add('open');
+        launchMochiConfetti();
       } catch (err) {
         showErr(errBox, err.message);
       } finally {
@@ -1696,9 +2738,9 @@
     });
 
     function switchMainTab(tab) {
-      ['tabMenuBtn', 'tabMyOrdersBtn', 'tabTrackBtn'].forEach((id) =>
-        document.getElementById(id).classList.remove('active')
-      );
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.nav === tab);
+      });
       ['menuView', 'myOrdersView', 'trackView'].forEach((id) =>
         document.getElementById(id).classList.add('hidden')
       );
@@ -1706,31 +2748,29 @@
       if (tab === 'myOrders') {
         if (!currentUser) {
           openAuthModal();
-          document.getElementById('tabMenuBtn').classList.add('active');
+          document.querySelectorAll('[data-nav="menu"]').forEach((b) => b.classList.add('active'));
           document.getElementById('menuView').classList.remove('hidden');
           return;
         }
-        document.getElementById('tabMyOrdersBtn').classList.add('active');
         document.getElementById('myOrdersView').classList.remove('hidden');
         loadMyOrders();
       } else if (tab === 'track') {
-        document.getElementById('tabTrackBtn').classList.add('active');
         document.getElementById('trackView').classList.remove('hidden');
       } else {
-        document.getElementById('tabMenuBtn').classList.add('active');
         document.getElementById('menuView').classList.remove('hidden');
       }
     }
 
-    document.getElementById('tabMenuBtn').addEventListener('click', () => switchMainTab('menu'));
-    document.getElementById('tabMyOrdersBtn').addEventListener('click', () => switchMainTab('myOrders'));
-    document.getElementById('tabTrackBtn').addEventListener('click', () => switchMainTab('track'));
+    document.querySelectorAll('[data-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => switchMainTab(btn.dataset.nav));
+    });
+    document.getElementById('heroTrackShortcut').addEventListener('click', () => switchMainTab('track'));
 
     async function loadMyOrders() {
       const listEl = document.getElementById('myOrdersList');
       document.getElementById('myOrdersUserBanner').textContent =
         `Signed in as ${currentUser.email || currentUser.phone}`;
-      listEl.innerHTML = `<p style="color:var(--text-muted); font-weight:700;">Loading your MOCHI BITES orders...</p>`;
+      listEl.innerHTML = `<div class="skeleton-card"></div><div class="skeleton-card"></div>`;
 
       try {
         const res = await callApi({ action: 'getMyOrders' });
@@ -1738,7 +2778,12 @@
         if (!res.ok) throw new Error(data.error);
 
         if (!data.orders || data.orders.length === 0) {
-          listEl.innerHTML = `<p style="text-align:center; padding:24px; color:var(--text-muted); font-weight:700;">You haven't placed any orders yet!</p>`;
+          listEl.innerHTML = `
+            <div style="text-align:center; padding:24px;">
+              <div style="width:92px; height:92px; margin:0 auto;">${getBrandMascotSvg('', false, true)}</div>
+              <p style="font-family:var(--font-display); font-size:1.1rem; color:var(--choco-dark); margin-top:6px;">No orders yet!</p>
+              <p style="font-size:0.86rem; color:var(--text-muted); font-weight:700;">Tap Menu to order your first box of dreamy mochi!</p>
+            </div>`;
           return;
         }
 
@@ -1746,7 +2791,7 @@
           .map(
             (o) => `
             <div class="my-order-card">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
                 <strong style="font-family:var(--font-display); font-size:1.1rem; color:var(--choco-dark);">${o.order_number}</strong>
                 <span class="section-tag">${o.status}</span>
               </div>
@@ -1755,7 +2800,7 @@
               <div style="font-size:0.84rem; margin:6px 0;">
                 ${(o.items || []).map((i) => `${i.qty}× ${i.name}`).join(', ')}
               </div>
-              <div style="display:flex; justify-content:space-between; font-family:var(--font-display); font-size:0.95rem; border-top:1px dashed #ffd6e6; padding-top:6px;">
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-display); font-size:0.95rem; border-top:1px dashed var(--border-soft); padding-top:6px;">
                 <span>${o.payment_method.toUpperCase()} (${o.payment_status})</span>
                 <span>Total: ${formatPeso(o.total)}</span>
               </div>
@@ -1811,6 +2856,23 @@
         ];
         const idx = stages.indexOf(order.status);
 
+        // Animate Rolling Mochi Progress Bar
+        const progressBar = document.getElementById('trackerProgressBar');
+        const fillEl = document.getElementById('trackerProgressFill');
+        const rollingEl = document.getElementById('trackerRollingMochi');
+        rollingEl.innerHTML = getBrandMascotSvg('');
+
+        if (order.status === 'Cancelled') {
+          progressBar.classList.add('hidden');
+        } else {
+          progressBar.classList.remove('hidden');
+          const pct = order.status === 'Completed' ? 100 : Math.max(12, Math.round(((Math.max(0, idx) + 1) / stages.length) * 100));
+          requestAnimationFrame(() => {
+            fillEl.style.width = `${pct}%`;
+            rollingEl.style.left = `${pct}%`;
+          });
+        }
+
         document.getElementById('trackerStepsList').innerHTML = stages
           .map((st, i) => {
             const cls = order.status === 'Cancelled' ? '' : i < idx || order.status === 'Completed' ? 'done' : i === idx ? 'current' : '';
@@ -1830,9 +2892,18 @@
       }
     }
 
+    // BOOT SEQUENCE
+    applyBrandIdentity();
+    mountHeroOrbit();
     renderMenu();
     updateCartUI();
     initStoreConfig();
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('appLoader').classList.add('fade-out');
+      }, 350);
+    });
   </script>
 </body>
-</html>
+  </html>
