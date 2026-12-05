@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>MOCHI Admin — Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- ==================== 1. ADMIN LOGIN SCREEN ==================== -->
+  <div id="login-screen" class="login-wrapper">
+    <div class="login-card">
+      <div class="brand-header center">
+        <!-- MOCHI SVG Mascot -->
+        <svg class="mochi-logo" viewBox="0 0 80 80" width="60" height="60" aria-hidden="true">
+          <ellipse cx="40" cy="46" rx="32" ry="24" fill="#FFF8F3" stroke="#4A2E2B" stroke-width="3.5"/>
+          <path d="M12 42 Q26 24 40 30 Q54 24 68 42" fill="#FF8FAB" opacity="0.35"/>
+          <circle cx="29" cy="45" r="3.2" fill="#4A2E2B"/>
+          <circle cx="51" cy="45" r="3.2" fill="#4A2E2B"/>
+          <ellipse cx="22" cy="50" rx="4.5" ry="2.5" fill="#FF8FAB"/>
+          <ellipse cx="58" cy="50" rx="4.5" ry="2.5" fill="#FF8FAB"/>
+          <path d="M36 49 Q40 53 44 49" fill="none" stroke="#4A2E2B" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        <h1>MOCHI Admin</h1>
+        <p class="subtitle">Dreamy Dessert Cloud Control Center</p>
+      </div>
+
+      <form id="login-form" class="stack-md">
+        <div class="form-group">
+          <label for="admin-email">Admin Email</label>
+          <input type="email" id="admin-email" required placeholder="morrerovic@gmail.com" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="admin-password">Password</label>
+          <input type="password" id="admin-password" required placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <!-- Optional 2FA code input (appears automatically if MFA is enabled on your account) -->
+        <div id="mfa-group" class="form-group hidden">
+          <label for="admin-mfa">2-Step Verification Code</label>
+          <input type="text" id="admin-mfa" inputmode="numeric" maxlength="6" placeholder="123456" />
+        </div>
+        <p id="login-error" class="error-text hidden" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-full squish" id="login-btn">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 2. ADMIN APP SHELL ==================== -->
+  <div id="admin-app" class="app-shell hidden">
+    
+    <!-- Desktop Collapsible Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Admin Navigation">
+      <div class="sidebar-top">
+        <div class="brand-header">
+          <svg class="mochi-logo" viewBox="0 0 80 80" width="40" height="40" aria-hidden="true">
+            <ellipse cx="40" cy="46" rx="32" ry="24" fill="#FFF8F3" stroke="#4A2E2B" stroke-width="3.5"/>
+            <circle cx="29" cy="45" r="3.2" fill="#4A2E2B"/>
+            <circle cx="51" cy="45" r="3.2" fill="#4A2E2B"/>
+            <ellipse cx="22" cy="50" rx="4.5" ry="2.5" fill="#FF8FAB"/>
+            <ellipse cx="58" cy="50" rx="4.5" ry="2.5" fill="#FF8FAB"/>
+            <path d="M36 49 Q40 53 44 49" fill="none" stroke="#4A2E2B" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-title">MOCHI Admin</span>
+        </div>
+        <button id="sidebar-collapse-btn" class="icon-btn squish" aria-label="Toggle sidebar">☰</button>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-item active squish" data-section="dashboard">📊 <span>Dashboard</span></button>
+        <button class="nav-item squish" data-section="orders">📦 <span>Orders</span></button>
+        <button class="nav-item squish" data-section="products">🍡 <span>Products</span></button>
+        <button class="nav-item squish" data-section="zones">🛵 <span>Delivery Zones</span></button>
+        <button class="nav-item squish" data-section="customers">💛 <span>Customers</span></button>
+        <button class="nav-item squish" data-section="reports">📈 <span>Reports</span></button>
+        <button class="nav-item squish" data-section="receipts">🧾 <span>Receipts</span></button>
+        <button class="nav-item squish" data-section="settings">⚙️ <span>Settings</span></button>
+      </nav>
+
+      <div class="sidebar-footer stack-sm">
+        <button id="theme-toggle-desktop" class="btn btn-soft btn-full squish">🌙 Dark Mode</button>
+        <button id="logout-btn" class="btn btn-ghost btn-full squish">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <!-- Mobile Top Header -->
+      <header class="mobile-header">
+        <div class="brand-header">
+          <svg class="mochi-logo" viewBox="0 0 80 80" width="34" height="34" aria-hidden="true">
+            <ellipse cx="40" cy="46" rx="32" ry="24" fill="#FFF8F3" stroke="#4A2E2B" stroke-width="3.5"/>
+            <circle cx="29" cy="45" r="3.2" fill="#4A2E2B"/>
+            <circle cx="51" cy="45" r="3.2" fill="#4A2E2B"/>
+            <ellipse cx="22" cy="50" rx="4.5" ry="2.5" fill="#FF8FAB"/>
+            <ellipse cx="58" cy="50" rx="4.5" ry="2.5" fill="#FF8FAB"/>
+            <path d="M36 49 Q40 53 44 49" fill="none" stroke="#4A2E2B" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-title">MOCHI Admin</span>
+        </div>
+        <div class="row-gap">
+          <button id="theme-toggle-mobile" class="icon-btn squish" aria-label="Toggle theme">🌙</button>
+          <button id="mobile-logout-btn" class="icon-btn squish" aria-label="Sign out">🚪</button>
+        </div>
+      </header>
+
+      <!-- Active View Container -->
+      <main class="content-container">
+        <section id="section-dashboard" class="view-section">
+          <div class="card">
+            <h2>Welcome back, Admin! 🍡</h2>
+            <p class="subtitle" id="admin-welcome-email">Signed in securely.</p>
+          </div>
+        </section>
+
+        <section id="section-orders" class="view-section hidden"><div class="card"><h2>Orders (Step 3)</h2></div></section>
+        <section id="section-products" class="view-section hidden"><div class="card"><h2>Products (Step 5)</h2></div></section>
+        <section id="section-zones" class="view-section hidden"><div class="card"><h2>Delivery Zones (Step 5)</h2></div></section>
+        <section id="section-customers" class="view-section hidden"><div class="card"><h2>Customers (Step 5)</h2></div></section>
+        <section id="section-reports" class="view-section hidden"><div class="card"><h2>Reports (Step 6)</h2></div></section>
+        <section id="section-receipts" class="view-section hidden"><div class="card"><h2>Receipts (Step 4)</h2></div></section>
+        <section id="section-settings" class="view-section hidden"><div class="card"><h2>Settings (Step 6)</h2></div></section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+      <button class="m-nav-item active squish" data-section="dashboard">📊<span>Home</span></button>
+      <button class="m-nav-item squish" data-section="orders">📦<span>Orders</span></button>
+      <button class="m-nav-item squish" data-section="products">🍡<span>Menu</span></button>
+      <button class="m-nav-item squish" data-section="receipts">🧾<span>Receipts</span></button>
+      <button class="m-nav-item squish" data-section="settings">⚙️<span>More</span></button>
+    </nav>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
