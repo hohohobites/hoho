@@ -1,6 +1,6 @@
 // 1. Initialize Supabase (Use your existing Mocho Bites project URL & Anon Key)
-const SUPABASE_URL = 'YOUR_SUPABASE_URL';
-const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_URL = 'https://rdfignbjrceuyiarvuuz.supabase.co/rest/v1/';
+const SUPABASE_ANON_KEY = 'sb_publishable_airSzEpavYssjD9omk2GDQ_iu-Lz0Z4';
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let pendingMfaFactorId = null;
