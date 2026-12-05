@@ -1,5 +1,5 @@
-// 1. Initialize Supabase (Replace with your Project URL & Publishable Key)
-const SUPABASE_URL = 'https://rdfignbjrceuyiarvuuz.supabase.co/rest/v1/';
+// 1. Initialize Supabase
+const SUPABASE_URL = 'https://rdfignbjrceuyiarvuuz.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_airSzEpavYssjD9omk2GDQ_iu-Lz0Z4';
 
 const errorEl = document.getElementById('login-error');
